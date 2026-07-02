@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ek Gelir Akademi · Profil Şablonu: 10 Dakikada Satışa Hazır Bio</title>
+<meta name="description" content="Ek Gelir Akademi — Profil Şablonu: 10 Dakikada Satışa Hazır Bio. 10 bölümlük premium interaktif profil optimizasyon eğitimi." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --ega-bg: #07070a;
+  --ega-bg-2: #0b0b10;
+  --ega-ink: #efe7d4;
+  --ega-ink-soft: #b8b3a4;
+  --ega-ink-muted: #7a7464;
+  --ega-line: rgba(212, 175, 55, 0.16);
+  --ega-line-strong: rgba(212, 175, 55, 0.32);
+  --ega-gold: #d4af37;
+  --ega-gold-soft: #e9c66b;
+  --ega-gold-deep: #a87f1c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--ega-bg); }
+body {
+  font-family: "Manrope", system-ui, sans-serif;
+  color: var(--ega-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+::selection { background: rgba(212,175,55,0.35); color: #fff; }
+button { font-family: inherit; cursor: pointer; }
+
+.ega-shell { position: relative; height: 100vh; width: 100vw; overflow: hidden; isolation: isolate; }
+.ega-bg-grain {
+  position: absolute; inset: 0; pointer-events: none; z-index: -2; opacity: .6;
+  background-image:
+    radial-gradient(rgba(212,175,55,0.04) 1px, transparent 1px),
+    radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 4px 4px, 9px 9px;
+  background-position: 0 0, 2px 2px;
+}
+.ega-bg-glow {
+  position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background:
+    radial-gradient(60% 50% at 12% 18%, rgba(212,175,55,0.10), transparent 60%),
+    radial-gradient(50% 40% at 88% 82%, rgba(168,127,28,0.08), transparent 60%),
+    linear-gradient(180deg, #07070a 0%, #050507 100%);
+}
+.ega-layout { display: grid; grid-template-columns: 320px 1fr; height: 100vh; }
+@media (max-width: 1024px) { .ega-layout { grid-template-columns: 1fr; } }
+
+.ega-topbar {
+  display: none; align-items: center; gap: 12px;
+  padding: 14px 18px; border-bottom: 1px solid var(--ega-line);
+  background: rgba(7,7,10,0.85); backdrop-filter: blur(14px);
+  position: sticky; top: 0; z-index: 30;
+}
+@media (max-width: 1024px) { .ega-topbar { display: flex; } }
+.ega-icon-btn {
+  width: 38px; height: 38px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 10px; border: 1px solid var(--ega-line);
+  background: rgba(255,255,255,0.02); color: var(--ega-ink);
+  transition: all .2s ease;
+}
+.ega-icon-btn:hover { border-color: var(--ega-line-strong); color: var(--ega-gold-soft); }
+.ega-brand-mini { display: flex; align-items: center; gap: 10px; }
+.ega-brand-mark {
+  font-family: "Fraunces", serif; font-weight: 600; letter-spacing: 0.18em; font-size: 14px;
+  background: linear-gradient(180deg, var(--ega-gold-soft), var(--ega-gold-deep));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ega-brand-name { font-size: 13px; color: var(--ega-ink-soft); letter-spacing: .04em; }
+.ega-progress-mini { flex:1; height:2px; background: rgba(212,175,55,0.10); border-radius:2px; overflow:hidden; }
+.ega-progress-mini-fill { height:100%; background: linear-gradient(90deg, var(--ega-gold-deep), var(--ega-gold-soft)); transition: width .5s ease; }
+
+.ega-sidebar {
+  height: 100vh; border-right: 1px solid var(--ega-line);
+  background: linear-gradient(180deg, rgba(212,175,55,0.04), transparent 30%), rgba(7,7,10,0.6);
+  backdrop-filter: blur(20px);
+  display: flex; flex-direction: column; position: relative; z-index: 20;
+}
+.ega-brand { padding: 28px 26px 22px; border-bottom: 1px solid var(--ega-line); position: relative; }
+.ega-brand::after {
+  content: ""; position: absolute; left: 26px; right: 26px; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ega-gold), transparent); opacity: .5;
+}
+.ega-brand-eyebrow {
+  font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.32em;
+  color: var(--ega-gold-deep); text-transform: uppercase;
+}
+.ega-brand-title {
+  font-family: "Fraunces", serif; font-weight: 500; font-size: 28px; line-height: 1.05;
+  margin-top: 10px; letter-spacing: -0.01em; color: var(--ega-ink);
+}
+.ega-brand-title em {
+  font-style: italic;
+  background: linear-gradient(180deg, var(--ega-gold-soft), var(--ega-gold-deep));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ega-brand-sub { margin-top: 12px; font-size: 12.5px; color: var(--ega-ink-muted); line-height: 1.5; }
+.ega-nav { flex: 1; overflow-y: auto; padding: 16px 14px 24px; scrollbar-width: thin; scrollbar-color: rgba(212,175,55,0.25) transparent; }
+.ega-nav::-webkit-scrollbar { width: 6px; }
+.ega-nav::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.2); border-radius: 3px; }
+.ega-nav-label {
+  font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.28em;
+  color: var(--ega-ink-muted); padding: 6px 12px 14px; text-transform: uppercase;
+}
+.ega-nav-item {
+  width: 100%; display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: 12px;
+  padding: 11px 12px; border-radius: 10px; background: transparent; border: 1px solid transparent;
+  color: var(--ega-ink-soft); text-align: left;
+  transition: background .25s, color .25s, border-color .25s; margin-bottom: 2px;
+}
+.ega-nav-item:hover { background: rgba(212,175,55,0.05); color: var(--ega-ink); }
+.ega-nav-item .num { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ega-ink-muted); }
+.ega-nav-item .label { font-size: 14px; line-height: 1.3; }
+.ega-nav-item.active {
+  background: linear-gradient(180deg, rgba(212,175,55,0.10), rgba(212,175,55,0.02));
+  border-color: var(--ega-line-strong); color: var(--ega-ink);
+}
+.ega-nav-item.active .num { color: var(--ega-gold-soft); }
+.ega-nav-item.active .label { color: #fff; }
+.ega-sidebar-foot {
+  padding: 18px 26px 22px; border-top: 1px solid var(--ega-line);
+  font-size: 11px; color: var(--ega-ink-muted); letter-spacing: 0.04em;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ega-sidebar-foot .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--ega-gold); box-shadow: 0 0 12px var(--ega-gold); }
+@media (max-width: 1024px) {
+  .ega-sidebar {
+    position: fixed; inset: 0 30% 0 0; height: 100vh; z-index: 40;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  .ega-sidebar.open { transform: translateX(0); }
+}
+
+.ega-main { position: relative; height: 100vh; display: flex; flex-direction: column; }
+.ega-progress-bar { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: rgba(212,175,55,0.08); z-index: 10; }
+.ega-progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--ega-gold-deep), var(--ega-gold-soft), var(--ega-gold));
+  box-shadow: 0 0 14px var(--ega-gold); transition: width .5s cubic-bezier(.4,0,.2,1);
+}
+.ega-scroll { flex: 1; overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(212,175,55,0.2) transparent; }
+.ega-scroll::-webkit-scrollbar { width: 8px; }
+.ega-scroll::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.18); border-radius: 4px; }
+
+.ega-section { max-width: 1080px; margin: 0 auto; padding: 72px 56px 40px; animation: section-in .55s cubic-bezier(.2,.7,.2,1) both; }
+@media (max-width: 768px) { .ega-section { padding: 40px 22px 20px; } }
+@keyframes section-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.ega-section-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--ega-gold); margin-bottom: 18px;
+}
+.ega-section-eyebrow::before { content: ""; width: 36px; height: 1px; background: linear-gradient(90deg, transparent, var(--ega-gold)); }
+.ega-section-title {
+  font-family: "Fraunces", serif; font-weight: 400;
+  font-size: clamp(34px, 4vw, 54px); line-height: 1.04; letter-spacing: -0.02em; color: #fff; margin-bottom: 18px;
+}
+.ega-section-title em {
+  font-style: italic; font-weight: 500;
+  background: linear-gradient(180deg, #f3dca0 0%, var(--ega-gold) 60%, var(--ega-gold-deep) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ega-section-lead { font-size: 17px; line-height: 1.65; color: var(--ega-ink-soft); max-width: 780px; margin-bottom: 38px; }
+.ega-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--ega-line-strong), transparent); margin: 44px 0; }
+
+.ega-h3 {
+  font-family: "Fraunces", serif; font-weight: 500; font-size: 24px; line-height: 1.25;
+  letter-spacing: -0.01em; color: #fff; margin: 28px 0 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.ega-h3-bar { width: 4px; height: 22px; background: var(--ega-gold); border-radius: 2px; box-shadow: 0 0 12px rgba(212,175,55,0.6); }
+.ega-p { color: var(--ega-ink-soft); font-size: 15.5px; line-height: 1.7; margin: 0 0 14px; }
+.ega-p strong { color: var(--ega-ink); font-weight: 600; }
+.ega-p em { color: var(--ega-gold-soft); font-style: normal; }
+
+.ega-callout {
+  margin: 22px 0; padding: 22px 24px; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(212,175,55,0.08), rgba(212,175,55,0.02));
+  border: 1px solid var(--ega-line-strong); position: relative; overflow: hidden;
+}
+.ega-callout::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, var(--ega-gold-soft), var(--ega-gold-deep));
+}
+.ega-callout-title {
+  font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--ega-gold); margin-bottom: 10px;
+}
+.ega-callout-body { color: var(--ega-ink); font-size: 15px; line-height: 1.65; }
+
+.ega-stats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 24px 0; }
+.ega-stat {
+  padding: 22px; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+  border: 1px solid var(--ega-line);
+  transition: transform .3s, border-color .3s, background .3s;
+}
+.ega-stat:hover {
+  transform: translateY(-3px); border-color: var(--ega-line-strong);
+  background: linear-gradient(180deg, rgba(212,175,55,0.06), rgba(212,175,55,0.01));
+}
+.ega-stat-value {
+  font-family: "Fraunces", serif; font-weight: 500; font-size: 36px; line-height: 1;
+  background: linear-gradient(180deg, #f3dca0 0%, var(--ega-gold) 80%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ega-stat-label { margin-top: 10px; color: var(--ega-ink-soft); font-size: 13.5px; line-height: 1.4; }
+
+.ega-cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 22px 0; }
+.ega-card {
+  padding: 24px 22px; border-radius: 14px; border: 1px solid var(--ega-line);
+  background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0));
+  transition: all .3s; position: relative; overflow: hidden;
+}
+.ega-card::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(120% 80% at 0% 0%, rgba(212,175,55,0.10), transparent 50%);
+  opacity: 0; transition: opacity .35s; pointer-events: none;
+}
+.ega-card:hover { border-color: var(--ega-line-strong); transform: translateY(-3px); }
+.ega-card:hover::before { opacity: 1; }
+.ega-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.ega-card-num {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--ega-line-strong); color: var(--ega-gold);
+  font-family: "JetBrains Mono", monospace; font-size: 12px;
+}
+.ega-card-title { font-family: "Fraunces", serif; font-weight: 500; font-size: 18px; color: #fff; }
+.ega-card-body { color: var(--ega-ink-soft); font-size: 14px; line-height: 1.6; }
+
+.ega-steps { margin: 24px 0; }
+.ega-step {
+  display: grid; grid-template-columns: 56px 1fr; gap: 18px;
+  padding: 20px 0; border-bottom: 1px solid var(--ega-line);
+}
+.ega-step:last-child { border-bottom: 0; }
+.ega-step-num {
+  font-family: "Fraunces", serif; font-size: 36px; line-height: 1; font-weight: 500;
+  background: linear-gradient(180deg, var(--ega-gold-soft), var(--ega-gold-deep));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ega-step-title { font-family: "Fraunces", serif; font-weight: 500; color: #fff; font-size: 18.5px; margin-bottom: 6px; }
+.ega-step-body { color: var(--ega-ink-soft); font-size: 14.5px; line-height: 1.65; }
+
+.ega-table { margin: 22px 0; border: 1px solid var(--ega-line); border-radius: 14px; overflow: hidden; }
+.ega-table-row { display: grid; align-items: stretch; }
+.ega-table-row > div {
+  padding: 14px 18px; border-right: 1px solid var(--ega-line);
+  font-size: 14px; color: var(--ega-ink-soft); line-height: 1.55;
+}
+.ega-table-row > div:last-child { border-right: 0; }
+.ega-table-row + .ega-table-row { border-top: 1px solid var(--ega-line); }
+.ega-table-head > div {
+  background: linear-gradient(180deg, rgba(212,175,55,0.12), rgba(212,175,55,0.04));
+  color: var(--ega-gold-soft);
+  font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+}
+
+.ega-prosncons { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; margin: 22px 0; }
+@media (max-width: 768px) { .ega-prosncons { grid-template-columns: 1fr; } }
+.ega-pc { border: 1px solid var(--ega-line); border-radius: 14px; padding: 20px 22px; background: rgba(255,255,255,0.015); }
+.ega-pc-title {
+  font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--ega-gold); margin-bottom: 12px;
+}
+.ega-pc.con .ega-pc-title { color: #c9826a; }
+.ega-pc ul { list-style: none; }
+.ega-pc li {
+  padding: 8px 0 8px 22px; position: relative;
+  color: var(--ega-ink-soft); font-size: 14px; line-height: 1.55;
+  border-bottom: 1px dashed rgba(212,175,55,0.08);
+}
+.ega-pc li:last-child { border-bottom: 0; }
+.ega-pc li::before {
+  content: ""; position: absolute; left: 4px; top: 16px;
+  width: 8px; height: 8px; border-radius: 2px;
+  background: var(--ega-gold); transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(212,175,55,0.5);
+}
+.ega-pc.con li::before { background: #c9826a; box-shadow: 0 0 8px rgba(201,130,106,0.4); }
+
+.ega-vaka {
+  margin: 26px 0; padding: 26px 28px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(212,175,55,0.04), transparent 80%), rgba(255,255,255,0.02);
+  border: 1px solid var(--ega-line);
+}
+.ega-vaka-label {
+  font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--ega-gold); margin-bottom: 14px;
+}
+.ega-vaka-title { font-family: "Fraunces", serif; font-weight: 500; font-size: 22px; color: #fff; margin-bottom: 14px; }
+.ega-vaka-grid { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 768px) { .ega-vaka-grid { grid-template-columns: 1fr; } }
+.ega-vaka-col h5 {
+  font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--ega-gold-deep); margin-bottom: 8px;
+}
+.ega-vaka-col p { color: var(--ega-ink-soft); font-size: 14px; line-height: 1.6; }
+
+.ega-takeaways {
+  border: 1px solid var(--ega-line-strong); border-radius: 16px; padding: 26px 28px;
+  background: linear-gradient(180deg, rgba(212,175,55,0.06), rgba(212,175,55,0.01));
+  margin: 26px 0;
+}
+.ega-takeaways h4 {
+  font-family: "Fraunces", serif; font-weight: 500; font-size: 22px; color: #fff; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.ega-takeaways h4 .ega-h3-bar { width: 6px; height: 24px; }
+.ega-takeaways ol { list-style: none; counter-reset: tk; }
+.ega-takeaways li {
+  counter-increment: tk; padding: 12px 0 12px 44px; position: relative;
+  color: var(--ega-ink); font-size: 14.5px; line-height: 1.65;
+  border-bottom: 1px dashed rgba(212,175,55,0.10);
+}
+.ega-takeaways li:last-child { border-bottom: 0; }
+.ega-takeaways li::before {
+  content: counter(tk, decimal-leading-zero);
+  position: absolute; left: 0; top: 11px;
+  font-family: "JetBrains Mono", monospace; font-size: 12px;
+  color: var(--ega-gold); letter-spacing: 0.04em;
+}
+
+.ega-hero { padding: 64px 56px 60px; max-width: 1080px; margin: 0 auto; }
+@media (max-width: 768px) { .ega-hero { padding: 40px 22px 30px; } }
+.ega-hero-mark {
+  font-family: "JetBrains Mono", monospace; letter-spacing: 0.36em; color: var(--ega-gold);
+  font-size: 11px; text-transform: uppercase; margin-bottom: 22px;
+}
+.ega-hero-title {
+  font-family: "Fraunces", serif; font-weight: 300;
+  font-size: clamp(48px, 7vw, 88px); line-height: 0.98; letter-spacing: -0.035em; color: #fff;
+}
+.ega-hero-title em {
+  font-style: italic; font-weight: 400;
+  background: linear-gradient(180deg, #f3dca0 0%, var(--ega-gold) 50%, var(--ega-gold-deep) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ega-hero-sub { font-size: 18px; line-height: 1.6; color: var(--ega-ink-soft); max-width: 720px; margin-top: 28px; }
+.ega-hero-meta {
+  margin-top: 36px; display: flex; flex-wrap: wrap; gap: 28px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ega-ink-muted);
+}
+.ega-hero-meta span strong { color: var(--ega-gold-soft); font-weight: 500; }
+.ega-hero-rule { height: 1px; background: linear-gradient(90deg, transparent, var(--ega-line-strong), transparent); margin: 44px 0; }
+.ega-toc { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 12px; }
+.ega-toc-item {
+  display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: center;
+  padding: 14px 16px; border-radius: 12px; border: 1px solid var(--ega-line);
+  background: rgba(255,255,255,0.02); transition: all .25s;
+}
+.ega-toc-item:hover {
+  border-color: var(--ega-line-strong);
+  background: linear-gradient(180deg, rgba(212,175,55,0.06), rgba(212,175,55,0));
+  transform: translateY(-2px);
+}
+.ega-toc-num { color: var(--ega-gold); font-family: "JetBrains Mono", monospace; font-size: 12px; }
+.ega-toc-label { color: var(--ega-ink); font-size: 14.5px; font-weight: 500; }
+
+.ega-pager {
+  max-width: 1080px; margin: 30px auto 0; padding: 0 56px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px;
+}
+@media (max-width: 768px) { .ega-pager { padding: 0 22px; } }
+.ega-pager-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 18px; border-radius: 12px; border: 1px solid var(--ega-line);
+  background: rgba(255,255,255,0.02); color: var(--ega-ink-soft);
+  font-size: 13.5px; transition: all .25s;
+}
+.ega-pager-btn:hover:not(:disabled) {
+  border-color: var(--ega-line-strong);
+  background: linear-gradient(180deg, rgba(212,175,55,0.06), rgba(212,175,55,0));
+  color: #fff;
+}
+.ega-pager-btn:disabled { opacity: .35; cursor: not-allowed; }
+.ega-pager-next { justify-self: end; }
+.ega-pager-count { font-family: "JetBrains Mono", monospace; color: var(--ega-gold-soft); font-size: 12px; letter-spacing: 0.16em; }
+
+.ega-footer {
+  max-width: 1080px; margin: 60px auto 40px; padding: 0 56px;
+  text-align: center; color: var(--ega-ink-muted); font-size: 12px; letter-spacing: 0.08em;
+}
+.ega-foot-rule { height: 1px; background: linear-gradient(90deg, transparent, var(--ega-line-strong), transparent); margin-bottom: 22px; }
+.ega-foot-mark {
+  background: linear-gradient(180deg, var(--ega-gold-soft), var(--ega-gold-deep));
+  -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600;
+}
+.ega-foot-sep { margin: 0 10px; opacity: .6; }
+.ega-foot-sub { margin-top: 8px; opacity: 0.7; }
+</style>
+</head>
+<body>
+<div class="ega-shell">
+  <div class="ega-bg-grain"></div>
+  <div class="ega-bg-glow"></div>
+
+  <header class="ega-topbar">
+    <button class="ega-icon-btn" id="menuToggle" aria-label="Menü">☰</button>
+    <div class="ega-brand-mini">
+      <span class="ega-brand-mark">EGA</span>
+      <span class="ega-brand-name">Ek Gelir Akademi</span>
+    </div>
+    <div class="ega-progress-mini"><div class="ega-progress-mini-fill" id="progressMini"></div></div>
+  </header>
+
+  <div class="ega-layout">
+    <aside class="ega-sidebar" id="sidebar">
+      <div class="ega-brand">
+        <div class="ega-brand-eyebrow">Premium Sunum</div>
+        <h1 class="ega-brand-title">Ek Gelir <em>Akademi</em></h1>
+        <p class="ega-brand-sub">Profil Şablonu: 10 Dakikada Satışa Hazır Bio. 10 bölümlük interaktif profil optimizasyon çalışması.</p>
+      </div>
+      <nav class="ega-nav" id="nav" aria-label="Bölümler">
+        <div class="ega-nav-label">Bölümler</div>
+      </nav>
+      <div class="ega-sidebar-foot"><span>Edisyon · 2026</span><span class="dot"></span></div>
+    </aside>
+
+    <main class="ega-main">
+      <div class="ega-progress-bar"><div class="ega-progress-fill" id="progressFill"></div></div>
+      <div class="ega-scroll" id="scroll">
+        <div id="sectionContainer"></div>
+        <nav class="ega-pager">
+          <button class="ega-pager-btn" id="prevBtn">‹ <span id="prevLabel">Başlangıç</span></button>
+          <div class="ega-pager-count" id="pagerCount">01 / 11</div>
+          <button class="ega-pager-btn ega-pager-next" id="nextBtn"><span id="nextLabel">Sonraki</span> ›</button>
+        </nav>
+        <footer class="ega-footer">
+          <div class="ega-foot-rule"></div>
+          <p>
+            <span class="ega-foot-mark">Ek Gelir Akademi</span>
+            <span class="ega-foot-sep">·</span>
+            Profil Şablonu: 10 Dakikada Satışa Hazır Bio · Premium Sunum Serisi
+          </p>
+          <p class="ega-foot-sub">Bu sunum eğitim ve bilgilendirme amaçlıdır.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ============ İçerik ============ */
+const SECTIONS = [
+  {
+    id: "intro", shortTitle: "Açılış", hero: true,
+    toc: [
+      "Neden Bio? · 150 Karakterlik Vitrin",
+      "Bio Anatomisi · 6 Sabit Element",
+      "İsim ve Kullanıcı Adı · Aranabilirlik",
+      "Profil Fotoğrafı · İlk 3 Saniye",
+      "Bio Metni Formülleri · Hazır Şablonlar",
+      "CTA ve Link · Satışa Açılan Kapı",
+      "Öne Çıkan Hikayeler · Dijital Menü",
+      "İlk 9 Kare · Vitrin Kurulumu",
+      "Bio Testi · Ölç, Kıyasla, İyileştir",
+      "10 Dakikalık Uygulama · Sıfırdan Yap"
+    ]
+  },
+
+  /* 1 */
+  { id:"neden", shortTitle:"Neden Bio",
+    title:"Neden Bio? · <em>150 Karakterlik Vitrin</em>",
+    lead:"Instagram bio'nuz sadece 150 karakter uzunluğunda, ama profilinizin en pahalı 150 karakteridir. Bir yabancı sizi 5-7 saniyede yargılar. Bu süreye 'ne satıyorsunuz, kime, neden şimdi' cevabını sığdıramayan bio; gelen trafiği boşa harcar.",
+    blocks:[
+      { type:"h", text:"Bio Neden Bu Kadar Kritik?" },
+      { type:"p", text:"Bir kullanıcı sizin postunuzu gördüğünde, profilinize tıklar ve <strong>ortalama 5-7 saniye</strong> orada durur. Bu 5-7 saniyede bio + isim + öne çıkan hikayeler + ilk 9 kareyi tarar. Karar bu kadar hızlı verilir: 'takip edeyim mi / mesaj atayım mı / linke basayım mı?' Bio bu üç eylemin görünmez kapısıdır." },
+      { type:"callout", title:"Rakamsal Gerçek", text:"Instagram istatistikleri: bir kullanıcının profilde harcadığı ortalama süre <strong>5-7 saniye</strong>. Takip kararının %60'ı ilk 3 saniyede verilir. Bio, sadece 'kısa bir yazı' değil; profilinizin <em>dönüşüm katsayısı</em>dır." },
+      { type:"h", text:"Kötü Bio · Ne Olmuş?" },
+      { type:"cards", items:[
+        { title:"Alıntı Merkezli", body:"'Yıldızlara ulaş 🌟' · Kim olduğunu söylemez, bir şey satmaz." },
+        { title:"Emoji Bulutu", body:"7 emoji + 3 kelime · Hiçbir mesaj vermez, ciddiyet düşer." },
+        { title:"Genel Meslek Etiketi", body:"'Danışman · Eğitmen · Yazar' · 1 milyon kişi aynı." },
+        { title:"Şirket Reklamı", body:"'Türkiye'nin lider markası' · Kişisel dokunuş sıfır." },
+        { title:"CTA Yok", body:"Bio okudun, sonra ne yapılacak? Belirsizlik → çıkış." },
+        { title:"Link Boş / Ana Sayfa", body:"Bio okundu, tıklama var — ama hedef net değil, kayıp." }
+      ]},
+      { type:"h", text:"Satan Bio · Ne Yapar?" },
+      { type:"steps", items:[
+        { title:"Kim İçin", body:"Hedef kitleyi ilk satırda tanımlar. 'Yeni yönetici olanlar' gibi." },
+        { title:"Ne Sorunu Çözer", body:"Kitlenin ağrısını isimlendirir." },
+        { title:"Nasıl Sonuç", body:"Somut, ölçülebilir vaat verir." },
+        { title:"Neden Sen", body:"Fark, güven, otorite göstergesi." },
+        { title:"Ne Yapmalı", body:"Net CTA: DM at, linke bas, kaydet." }
+      ]},
+      { type:"h", text:"Bio Dönüşüm Etkisi · Rakamlar" },
+      { type:"stats", items:[
+        { value:"5-7 sn", label:"Kullanıcının profilde harcadığı ortalama süre" },
+        { value:"150 karakter", label:"Instagram bio metni uzunluğu (2026)" },
+        { value:"%40+", label:"Optimize edilmiş bio'nun profil-takip dönüşüm artışı" },
+        { value:"%3-8", label:"Bio linkinin ortalama tıklama oranı (kötü)" },
+        { value:"%20-35", label:"Optimize edilmiş bio linkinin tıklama oranı" }
+      ]},
+      { type:"h", text:"Kimin İçin Bu Eğitim?" },
+      { type:"cards", items:[
+        { title:"Küçük İşletme", body:"Instagram'dan sipariş almak isteyen zanaatkâr, butik, atölye." },
+        { title:"Kişisel Marka", body:"Danışman, koç, eğitmen, uzman — hizmetini görünür yapmak isteyen." },
+        { title:"İçerik Üretici", body:"Kitleyi ürüne / kursa yönlendirmek isteyen." },
+        { title:"E-Ticaret", body:"Ürün mağazasına Instagram üzerinden trafik akıtan." },
+        { title:"Yerel Hizmet", body:"Berber, kuaför, restoran, terapist — yerel müşteri arayan." }
+      ]},
+      { type:"callout", title:"Uygulama Vaadi", text:"Bu 10 bölümün sonunda 10 dakika içinde uygulayabileceğin bir <strong>hazır profil şablonu</strong>na sahip olacaksın. Bio + isim + fotoğraf + öne çıkan hikayeler + link — hepsi satış odaklı. Rastgele değil, ölçülebilir, iyileştirilebilir." },
+      { type:"vaka",
+        title:"El Yapımı Sabun Atölyesi · Bio Değişikliği + %340 DM Artışı",
+        baglam:"Küçük atölye 6 aydır Instagram'da düzenli post atıyor. 4.200 takipçi. Aylık 12-15 sipariş. Bio: 'Doğa aşkıyla üretilmiş 🌿'. Feed güzel görünüyor ama DM gelmiyor.",
+        analiz:"Bio 3 satıra yeniden yazıldı: Satır 1 'Cilt sorununa doğal sabun · yağlı + hassas cilt için'. Satır 2 'Bursa'dan el yapımı · 480+ mutlu müşteri ✓'. Satır 3 'DM ile CILT yaz → sana özel öneri'. Link direkt WhatsApp'a bağlandı. Öne çıkan hikayelere 'Yorumlar', 'Sipariş', 'SSS' eklendi.",
+        sonuc:"6 hafta sonra: takipçi 4.200 → 4.700 (küçük artış), DM sayısı 15/ay → 66/ay (%340), aylık sipariş 15 → 42. Aynı takipçi tabanı, aynı ürün — sadece <em>bio</em> değişti."
+      },
+      { type:"takeaways", items:[
+        "Bio profilin en değerli 150 karakteridir; kararlar orada verilir.",
+        "Kullanıcı profilde 5-7 saniye durur; bu süre 'ne, kime, neden şimdi' cevabıyla dolmalı.",
+        "Alıntı, emoji bulutu, genel meslek etiketleri satış öldürür.",
+        "Satan bio 5 katman içerir: kim + sorun + sonuç + neden sen + ne yapılmalı.",
+        "Doğru bio, aynı trafiği %40+ dönüşüm artışıyla satışa çevirir."
+      ]}
+    ]
+  },
+
+  /* 2 */
+  { id:"anatomi", shortTitle:"Bio Anatomisi",
+    title:"Bio <em>Anatomisi</em> · 6 Sabit Element",
+    lead:"Bio bir yazı değildir, 6 farklı elementten oluşan bir mikro-sistemdir. Her element farklı bir görevi taşır; biri eksikse profil yarım kalır. Bu bölüm; profesyonel bir profilin sabit yapı taşlarını gösterir.",
+    blocks:[
+      { type:"h", text:"6 Sabit Element · Panorama" },
+      { type:"cards", items:[
+        { title:"1. Profil Fotoğrafı", body:"110×110 px küçük yuvarlak alan · İlk tanınma noktası." },
+        { title:"2. İsim (Name)", body:"Marka + niş — arama motorunda bulunan alan." },
+        { title:"3. Kullanıcı Adı (@)", body:"URL'inin uzantısı · Marka kimliği + hatırlanabilirlik." },
+        { title:"4. Bio Metni", body:"150 karakter · Kime, neyi, nasıl sonuç, ne yapmalı." },
+        { title:"5. Bio Link", body:"Instagram'ın tek dış çıkışı · Trafik yönlendirmesi." },
+        { title:"6. Öne Çıkan Hikayeler", body:"Kalıcı vitrin · Dijital menü + itiraz kırıcı." }
+      ]},
+      { type:"callout", title:"Kural · Elementlerin Uyumu", text:"Bu 6 element birbirinden bağımsız değildir. İsim 'moda' derken bio 'finans' anlatıyorsa profil kafa karıştırır. <strong>Tüm elementler tek bir konu etrafında</strong> uyumlu olmalı. Bio, dokunulmuş bir kompozisyon değil, birbirini besleyen bir sistem." },
+      { type:"h", text:"Yatay Yapı vs Dikey Bakış" },
+      { type:"p", text:"Kullanıcı profilinizi <strong>üstten aşağıya değil, yatay tarayarak</strong> okur. Önce foto + isim + takipçi sayısı → sonra bio ilk satırı → sonra Highlights kapakları → sonra ilk 9 karenin toplu izlenimi. Bu tarama sırasına göre elementlerin gücü de farklıdır — foto ve bio ilk satırı en pahalı, öne çıkanlar en kalıcı." },
+      { type:"h", text:"Element Ağırlıkları · Yüzde Payı" },
+      { type:"table",
+        headers:["Element","Karar Etkisi","Neden"],
+        rows:[
+          ["Profil Fotoğrafı","%25","İlk göz teması, güven işareti"],
+          ["İsim + Kullanıcı Adı","%20","Aranabilirlik + marka hatırlanma"],
+          ["Bio İlk Satır","%20","'Bu bana yazılmış' hissi"],
+          ["Bio Link + CTA","%15","Aksiyona geçiş"],
+          ["Öne Çıkan Hikayeler","%15","Kalıcı vitrin, itiraz kırma"],
+          ["İlk 9 Kare","%5","Uzun vadeli algı, tarz kanıtı"]
+        ]
+      },
+      { type:"h", text:"İdeal Bio Görsel Örneği" },
+      { type:"steps", items:[
+        { title:"Foto", body:"Yuvarlak alan içinde net yüz veya net marka logosu. Sade arka plan." },
+        { title:"İsim", body:"Marka + Niş: 'Zeynep · Yeni Yönetici Koçu'" },
+        { title:"@Kullanıcı Adı", body:"@zeynepkoc → hatırlanabilir, kısa, marka." },
+        { title:"Bio Satır 1", body:"'Yeni yöneticilere ilk 90 gün sistemi'" },
+        { title:"Bio Satır 2", body:"'12 yıl kurumsal · 240+ öğrenci ✓'" },
+        { title:"Bio Satır 3", body:"'Ücretsiz rehber → linkte ⬇️'" },
+        { title:"Link", body:"'zeynepkoc.com/rehber' · doğrudan lead magnet sayfası." },
+        { title:"Öne Çıkanlar", body:"Program · Yorumlar · SSS · Rehber · Nasıl Başlarsın" }
+      ]},
+      { type:"h", text:"3 Yaygın Element Hatası" },
+      { type:"prosncons",
+        pros:["Foto sade + net · yüz veya marka logo","İsim alanı = marka + niş","Bio ilk satırı hedef kitleyi tanımlar","Link tek net hedefe gider","Öne çıkanlarda 5-6 kategori"],
+        cons:["Foto uzak çekim veya kalabalık arka plan","İsim alanı boş, sadece kullanıcı adı görünüyor","Bio ilk satırı alıntı veya emoji","Link ana sayfa (belirsiz)","Öne çıkanlar 30+ tane, karışık"]
+      },
+      { type:"h", text:"Bio Denetim Şablonu · 6-Sorulu Test" },
+      { type:"steps", items:[
+        { title:"Foto: Küçük gösterimde yüz / logo tanınabiliyor mu?", body:"Instagram feed'de 32×32 px olarak görünecek — o boyutta net mi?" },
+        { title:"İsim: Aramada spesifik kelimelerle bulunuyor mu?", body:"'kişisel gelişim' değil; 'yeni yönetici koçu' gibi spesifik." },
+        { title:"Bio 1. satır: 3 saniyede kim için olduğu anlaşılıyor mu?", body:"Yabancı okurken 'bu bana' diyor mu?" },
+        { title:"Bio son satır: Net bir eylem söylenmiş mi?", body:"'DM at', 'linke bas' gibi somut çağrı var mı?" },
+        { title:"Link: Tıklayan kullanıcı 5 saniyede ne yapacağını anlıyor mu?", body:"Link ana sayfa değil, tek amaçlı hedef." },
+        { title:"Öne çıkanlar: 5-8 spesifik kategori var mı?", body:"Ürün, Yorumlar, SSS, Sipariş, Rehber — dijital menü olmalı." }
+      ]},
+      { type:"callout", title:"5 Saniye Testi", text:"Bir arkadaşına profilini 5 saniye göster, sonra sor: <strong>ne satıyorsun? kime? nereden başlarım?</strong> Üçüne net cevap veremiyorsa profilin 6 elementinden en az biri kırıktır. En sık kırılan eleman: bio ilk satırı." },
+      { type:"vaka",
+        title:"Kariyer Koçu · 6 Elementi Yeniden Yazınca %120 Takip Artışı",
+        baglam:"Koç 2 yıllık aktif profil, foto uzak plan, bio 'yaşamı sevenlerin danışmanı 🌸', öne çıkanlar 15 tane karışık kategori. Aylık 40-60 yeni takipçi, ayda 1-2 DM.",
+        analiz:"6 element yeniden yapılandırıldı: Foto → profesyonel yakın plan; İsim → 'Elif · Yeni Yönetici Koçu'; Bio 3 satır formülüne çevrildi; Link → ücretsiz rehber landing; Öne çıkanlar 15'ten 6'ya indirildi (Program, Yorumlar, SSS, Rehber, Blog, Basın).",
+        sonuc:"3 ay sonra: aylık takipçi 40-60 → 210-280 (%120 artış), aylık DM 1-2 → 18-25. En değerlisi: profile gelenlerin niteliği çok yükseldi. 'Karışık takipçi' yerine 'hedef segment' geldi. <em>Aynı içerik, güçlü altyapı</em>."
+      },
+      { type:"takeaways", items:[
+        "Bio 6 elementten oluşan bir sistemdir; biri eksikse profil yarım kalır.",
+        "Foto (%25) + İsim (%20) + Bio 1. satır (%20) = kararın %65'i.",
+        "Elementler birbiriyle uyumlu olmalı; farklı konulara işaret eden elementler kafa karıştırır.",
+        "5 saniye testi: yabancı 'ne, kime, nereden başlarım' üçüne cevap alabilmeli.",
+        "6 elementin denetim şablonu haftada bir çalıştırılmalı."
+      ]}
+    ]
+  },
+
+  /* 3 */
+  { id:"isim", shortTitle:"İsim ve Kullanıcı Adı",
+    title:"İsim ve <em>Kullanıcı Adı</em> · Aranabilirlik",
+    lead:"İsim ve kullanıcı adı, profilinizin arama motorudur. Instagram 2024'ten beri profilleri Google'a indeksliyor. Doğru isim + kullanıcı adı; siz hiçbir şey yapmadan sürekli yeni takipçi getiren pasif bir trafik motoru olur.",
+    blocks:[
+      { type:"h", text:"İsim Alanı (Name) · En Az Bilinen SEO Alanı" },
+      { type:"p", text:"Instagram'da <strong>İsim (Name)</strong> ile <strong>Kullanıcı Adı (@username)</strong> iki farklı alandır. İsim alanı 30 karakterdir ve <em>Instagram'ın arama motoru sadece bu alanı arar</em>. Kullanıcı adı 'zeynepkoc' olsa da, insanlar 'yönetici koçu' aradığında ancak İsim alanınızda o kelime varsa çıkarsınız." },
+      { type:"callout", title:"En Yaygın Hata", text:"90+ profil isim alanına <strong>tekrar kendi adlarını yazar</strong>: '@zeynepkoc' ve İsim: 'Zeynep Koç'. Bu aynı bilgiyi iki kez sunmak; SEO açısından ölü bir alan. Doğrusu: İsim alanına <em>ismin + spesifik niş</em>." },
+      { type:"h", text:"İsim Formülleri · 3 Şablon" },
+      { type:"cards", items:[
+        { title:"Kişisel Marka", body:"'Zeynep · Yönetici Koçu' — İsim + Niş." },
+        { title:"E-Ticaret / Marka", body:"'Aurel · Doğal Cilt Bakım' — Marka + Ürün alanı." },
+        { title:"Yerel Hizmet", body:"'Elif · İzmir Kaş Uzmanı' — İsim + Şehir + Hizmet." },
+        { title:"Uzman Bilgi", body:"'Dr. Ali · Diyabet Uzmanı' — Unvan + Uzmanlık." },
+        { title:"İkinci Kimlik", body:"'Ayşe · Yemek Bloggeri' — İsim + Konu." },
+        { title:"Vaat Odaklı", body:"'Meral · 3 Ayda Yönetici' — İsim + Sonuç Vaadi." }
+      ]},
+      { type:"h", text:"İsim Alanı Optimizasyonu · Adım Adım" },
+      { type:"steps", items:[
+        { title:"1. Anahtar Kelimeyi Bul", body:"Hedef kitlen ne arıyor? '@ipek psikolog' değil, 'çocuk psikoloğu'." },
+        { title:"2. Formülü Seç", body:"6 şablondan biri iş modeline uygun." },
+        { title:"3. 30 Karakter Sınırına Uydur", body:"Kısalt ama anlam kaybetme. Semboller kullan (·, |)." },
+        { title:"4. Test Et", body:"Kendini Instagram aramasında bu kelimeyle bul. Çıkıyor musun?" },
+        { title:"5. 60 Gün Değiştirme", body:"Sık değişen isim algoritmayı karıştırır. Karar ver, sabitle." }
+      ]},
+      { type:"h", text:"Kullanıcı Adı (@) · Marka Kimliği" },
+      { type:"p", text:"Kullanıcı adı; profilinizin dijital adresidir. Instagram URL'iniz, karta yazdığınız etiket, alıntılanma biçiminiz. Değiştirmek zor, hatırlanabilirlik kritik. <strong>Kısa, telaffuz edilebilir, kolay yazılabilir</strong> olmalı." },
+      { type:"cards", items:[
+        { title:"Kısa Ol", body:"En fazla 15 karakter; ideal 8-12. Uzun kullanıcı adı yazılırken hata yapılır." },
+        { title:"Alt Çizgi / Nokta Kullan", body:"Nokta ('.') alt çizgiden ('_') daha modern görünür. 'ali.uzmani' vs 'ali_uzmani'." },
+        { title:"Rakam Kaçın", body:"'ali1234' amatör hissi. Zorunluysa şehir kodu tercih: 'ali.izmir'." },
+        { title:"Marka + Niş", body:"'@ayseinstacoach' — hem kim hem ne yaptığı anlaşılır." },
+        { title:"Kolay Okunur", body:"Sesle söylendiğinde tereddütsüz yazılabilmeli." },
+        { title:"Alt Alanlarda Uyumlu", body:"Twitter, TikTok, LinkedIn'de aynı kullanıcı adı olması ideal." }
+      ]},
+      { type:"h", text:"Kullanıcı Adı · Değiştirmeli mi?" },
+      { type:"table",
+        headers:["Mevcut Durum","Değiştir mi?","Sebep"],
+        rows:[
+          ["'@ayseocakoglu_1993'","EVET","Rakam + tarih amatör"],
+          ["'@ayse.ocakoglu'","İDEAL","İsim + soyad, kısa, temiz"],
+          ["'@ayseworks'","OLABİLİR","Neyi 'work' ettiği belirsiz"],
+          ["'@aysecilt'","EVET","Marka + niş uygun"],
+          ["'@ayse_ocakoglu_official'","KISALT","'official' gereksiz"],
+          ["'@_ayseocakoglu_'","EVET","Kenar alt çizgiler amatör"]
+        ]
+      },
+      { type:"callout", title:"Kullanıcı Adı Değiştirmenin Riski", text:"Kullanıcı adını değiştirdiğinde <strong>eski link/etiketlerin geçmişte kaldığı yerlerden</strong> koparsın (yorumlar, alıntılar, DM'ler). Değişim için ideal an: yeni marka lansmanı veya profil dönüşümü. Sık değiştirmek marka bütünlüğünü zedeler." },
+      { type:"h", text:"SEO Optimizasyonu · Google + Instagram Aranırlığı" },
+      { type:"p", text:"Instagram profillerin Google'da indekslendiğini biliyor musun? Doğru <strong>İsim + Bio + Alt Metin</strong> ile Google aramasında da profilin çıkabilir. 'İzmir kişisel marka koçu' arandığında, isim alanı bu kelimelere sahip profil ön sıraya çıkar. Bio içindeki anahtar kelimeler de indekslenir." },
+      { type:"steps", items:[
+        { title:"1. Hedef Anahtar Kelime", body:"3-5 kelime: 'yönetici koçu · İzmir · yeni müdür'." },
+        { title:"2. İsim Alanında Kullan", body:"En yüksek öncelikli SEO alanı."},
+        { title:"3. Bio İçine Yerleştir", body:"Doğal akış, spam olmayacak şekilde." },
+        { title:"4. Alt Text / Post Açıklamaları", body:"Feed postlarında da tekrar geçir." },
+        { title:"5. Öne Çıkan Kapak İsimleri", body:"'Rehber' değil, 'Yönetici Rehberi'." }
+      ]},
+      { type:"vaka",
+        title:"Butik Kuaför · İsim Değişikliğiyle Yerel Aramada 1. Sıra",
+        baglam:"Kuaför '@mertbeauty' kullanıyor, isim alanı da 'Mert Beauty'. Instagram araması 'balayaj' yaptığında binlerce sonuç arasında görünmüyor.",
+        analiz:"İsim alanı: 'Mert · Bostanlı Balayaj + Fön' olarak değiştirildi. Bio içine 'İzmir Bostanlı · balayaj + saç bakım + fön'. Kullanıcı adı '@mert.bostanli' hâline getirildi.",
+        sonuc:"5 hafta sonra: Instagram aramada 'Bostanlı balayaj' araması sonucunda 1. sırada. Google'da da 'bostanlı balayaj' arandığında Instagram profili ilk 3'te. Aylık rezervasyon %85 arttı, dükkâna adres soran DM sayısı 3 katına çıktı."
+      },
+      { type:"takeaways", items:[
+        "İsim alanı (Name) Instagram'ın gizli SEO motorudur — 30 karakteri boşa harcama.",
+        "İsim = ismin + niş; sadece 'Zeynep Koç' değil, 'Zeynep · Yönetici Koçu'.",
+        "Kullanıcı adı kısa, telaffuz edilebilir, hatırlanabilir olmalı (rakam yasak).",
+        "Instagram profilleri Google'da indekslenir; hedef anahtar kelime İsim'de bulunmalı.",
+        "Kullanıcı adı sık değiştirilmez; ideal an marka dönüşümü zamanıdır."
+      ]}
+    ]
+  },
+
+  /* 4 */
+  { id:"foto", shortTitle:"Profil Fotoğrafı",
+    title:"Profil <em>Fotoğrafı</em> · İlk 3 Saniye",
+    lead:"Profil fotoğrafı bio'nun 3 saniye öncesidir. Kullanıcı bio'yu okumadan foto'yu görür; foto amatörse bio'ya hiç dokunmaz. Doğru fotoğraf 32×32 pikselde bile 'burada ciddi biri var' hissini verir.",
+    blocks:[
+      { type:"h", text:"Profil Fotoğrafının Görünme Boyutları" },
+      { type:"table",
+        headers:["Konum","Boyut","Etki"],
+        rows:[
+          ["Profil Sayfası","110×110 px","İlk büyük gösterim"],
+          ["Feed Postu Üstü","32×32 px","Timeline'da tanınma"],
+          ["Story Etrafı","28×28 px","Halka içinde küçük"],
+          ["DM Listesi","24×24 px","Adı ile birlikte tanınma"],
+          ["Yorum Yanı","22×22 px","Etkileşim izi"]
+        ]
+      },
+      { type:"callout", title:"32 Piksel Testi", text:"Profil fotoğrafın <strong>32×32 pikselde tanınabiliyor mu?</strong> Bu bir zorunluluk — feed timeline'da bu boyutta görünür. Uzak plan, kalabalık arka plan, karışık logo — bu boyutta yok olur. Bilgisayarda profilin fotoğrafını sağ tıkla → yeni sekmede aç → küçültüp bak." },
+      { type:"h", text:"2 Profil Fotoğrafı Yaklaşımı" },
+      { type:"cards", items:[
+        { title:"Kişisel Marka · Yüz Fotoğrafı", body:"Danışman, koç, uzman, eğitmen — insan yüzü güven verir. Yakın plan, net göz teması." },
+        { title:"Marka Hesabı · Logo", body:"E-ticaret, kurumsal marka — sade logo, arka plan uyumlu, yuvarlak alanda kesilmeyecek merkezi tasarım." }
+      ]},
+      { type:"h", text:"Yüz Fotoğrafı · 7 Kural" },
+      { type:"steps", items:[
+        { title:"1. Yakın Plan", body:"Omuzdan yukarı; yüz kadraj alanının %60-70'ini kaplasın." },
+        { title:"2. Net Göz Teması", body:"Kameraya bakma; 'gördüm seni' hissi güven ve bağ üretir." },
+        { title:"3. Sade Arka Plan", body:"Tek renk veya bulanık. Kalabalık arka plan dikkati böler." },
+        { title:"4. Doğal Işık", body:"Pencere önü ideal. Sert flaş veya sarı sıcak lamba profesyonellik kaybettirir." },
+        { title:"5. Yumuşak İfade", body:"Ya rahat gülümseme ya da düşünceli ciddi bakış. Zorlanmış ifade rahatsız eder." },
+        { title:"6. Marka Rengi Kıyafet", body:"Kişisel markanın rengiyle uyumlu; sade tonlar her platform için güvenli." },
+        { title:"7. Kadraj Merkezi", body:"Instagram yuvarlak keser; başın üstünde ve altında az boşluk olmalı." }
+      ]},
+      { type:"h", text:"Logo Fotoğrafı · 5 Kural" },
+      { type:"cards", items:[
+        { title:"Yuvarlak Alan Testi", body:"Logo Instagram'ın yuvarlak alanına düzgün oturmalı; köşeler kesilmemeli." },
+        { title:"Kontrast Yüksek", body:"Arka plan + logo tonu belirgin fark olmalı; loş kontrast küçük boyutta kaybolur." },
+        { title:"Sade Tipografi", body:"Uzun marka adı 32 pikselde okunmaz; ya sembol ya monogram ya kısa ad." },
+        { title:"Renk Tutarlılığı", body:"Marka paleti içinde. Yüksek renk sayısı görsel kaosa yol açar." },
+        { title:"Vektörel Kalite", body:"Bulanık PNG/JPG değil, keskin vektör kaynaklı; her boyutta net." }
+      ]},
+      { type:"h", text:"5 Yaygın Fotoğraf Hatası" },
+      { type:"prosncons",
+        pros:["Yakın plan yüz + göz teması","Sade arka plan (tek renk / bulanık)","Doğal pencere ışığı","Yuvarlak alanda merkezi kadraj","32 px'de tanınabilir logo/yüz"],
+        cons:["Grup fotoğrafı (kim sensin?)","Selfie kalitesi düşük fotoğraf","Kalabalık arka plan (kalabalık, tabela)","Filtre yığını, aşırı işlem","Uzak plan tam boy vücut fotoğrafı"]
+      },
+      { type:"h", text:"Profil Fotoğrafı Sıklığı · Ne Zaman Değiştirilir?" },
+      { type:"p", text:"Sık değişen profil fotoğrafı <strong>tanınmayı öldürür</strong>. Beynimiz bir kişiyi 'aynı yüz' pattern'iyle tanır — sürekli farklı foto o pattern'i sıfırlar. İdeal: <em>her 12-24 ayda bir</em> güncelleme; büyük değişim değil (aynı ışık, aynı ton, benzer kadraj). Marka fotoğrafı için ise 2-3 yıllık aralıklarla tazeleme yeterlidir." },
+      { type:"callout", title:"Kural · Aynı Fotoğraf, Her Yerde", text:"LinkedIn, Instagram, Twitter, WhatsApp, e-posta imzası — <strong>hepsinde aynı profil fotoğrafı</strong>. Kanaldan kanala değişiyorsa insanlar seni tanımaz. Tutarlılık = tanınma. Bu kural en az fotoğrafın kalitesi kadar önemli." },
+      { type:"h", text:"Fotoğraf Çekimi · Kendin Yaparken" },
+      { type:"steps", items:[
+        { title:"Hazırlık · 30 dk", body:"Sade kıyafet, saç düzenli, cilt gözükecek şekilde. Aynada bak." },
+        { title:"Işık · Pencere Önü", body:"Yüzüne 45 derece açıyla gelen doğal ışık. Direk güneş değil." },
+        { title:"Arka Plan · Sade", body:"Tek renkli duvar veya arkası bulanık dış mekan." },
+        { title:"Kamera · Telefon Yeterli", body:"Modern telefon kamerası mükemmeldir. Portre modu iyi." },
+        { title:"Poz · 20-30 Kare", body:"Aynı poz farklı bakışlar. Aralarından 3-4 finalist seç." },
+        { title:"Düzenleme · Minimal", body:"Hafif parlaklık, biraz kontrast. Aşırı 'photoshop' kaçınılmalı." }
+      ]},
+      { type:"h", text:"Profesyonel Çekim · Ne Zaman?" },
+      { type:"p", text:"Kişisel marka yıllık gelirinin <strong>%1-2'sini</strong> profesyonel fotoğrafa ayırmak yatırımdır. 5-8 farklı kareyi bir günde çekmek; hem profil fotoğrafını hem website hem alternatif Instagram kullanımı için stok üretir. İyi bir fotoğrafçı 2-3 saatte 5 yıllık kullanım hakkı verir." },
+      { type:"vaka",
+        title:"Freelance Danışman · Fotoğraf Değişikliğiyle Profil Ziyareti 2 Katı",
+        baglam:"Danışman 3 yıldır iPhone selfie'sini profil fotoğrafı olarak kullanıyor. Zayıf ışık, kalabalık arka plan, uzak plan. Ayda 40-50 profil ziyareti, hiç DM.",
+        analiz:"Doğal pencere ışığında çekilmiş 20 kare, tek renkli krem arka plan. Yakın plan, gülümseme, marka renginde (lacivert) kıyafet. Bir kare seçildi ve LinkedIn + Instagram + Twitter + WhatsApp — tümü aynı foto ile güncellendi.",
+        sonuc:"6 hafta sonra: aylık profil ziyareti 40-50 → 110-140 (2.5×), DM 0 → 8-12. Aynı içerik, aynı bio. Değişen tek şey: fotoğraf. Küçük ama en kritik güven sinyali."
+      },
+      { type:"takeaways", items:[
+        "Profil fotoğrafı bio'nun 3 saniye öncesidir; kötü foto = bio'ya ulaşılmaz.",
+        "32 piksel testi: feed'de o boyutta tanınabilmeli.",
+        "Yüz için: yakın plan + göz teması + sade arka plan + doğal ışık.",
+        "Logo için: yuvarlak alan uyumu + yüksek kontrast + net vektör.",
+        "Aynı fotoğraf her kanalda; sık değiştirmek tanınmayı sıfırlar."
+      ]}
+    ]
+  },
+
+  /* 5 */
+  { id:"bio-metni", shortTitle:"Bio Metni Formülleri",
+    title:"Bio Metni <em>Formülleri</em> · Hazır Şablonlar",
+    lead:"Bio metni yeteneğe değil, formüle bağlıdır. Doğru bir şablonla 150 karakter içine tam bir satış argümanı sığar. Bu bölüm; farklı iş modelleri için kanıtlanmış bio şablonlarını hazır olarak sunar.",
+    blocks:[
+      { type:"h", text:"Bio Metni 3-Satır Formülü" },
+      { type:"steps", items:[
+        { title:"Satır 1 · Kime + Ne", body:"Hedef kitle + hangi sorunu çözüyorsun." },
+        { title:"Satır 2 · Kanıt + Fark", body:"Deneyim rakamı, referans, otorite göstergesi." },
+        { title:"Satır 3 · CTA", body:"Net eylem: DM, link, kaydet." }
+      ]},
+      { type:"callout", title:"Kural · Klişe Yasak", text:"'İnsanlara ilham vermek', 'hayaller peşinde koşan', 'yaşamı sevmek' — bu ifadeler biosunda 1 milyon kişide var. <strong>Klişe = anonimlik</strong>. Bio somut olmalı: kim + ne + kaç + nasıl. Duygu değil, kanıt konuşur." },
+      { type:"h", text:"8 Sektör · Hazır Bio Şablonu" },
+      { type:"cards", items:[
+        { title:"Kişisel Marka Koçu", body:"'Küçük işletmelere kişisel marka sistemi\nDanışman + 120 öğrenci · 8 yıl deneyim\nÜcretsiz denetim → DM: DENETIM'" },
+        { title:"El Yapımı Ürün", body:"'Yağlı cilt için doğal sabun 🌿\nBursa el yapımı · 480+ mutlu müşteri\nSipariş için DM → SABUN yaz'" },
+        { title:"Diyetisyen", body:"'Vardiyalı çalışanlar için beslenme\n8 yıl klinik + 300+ takipli danışan\nÜcretsiz menü → linkte ⬇️'" },
+        { title:"Freelance Tasarımcı", body:"'SaaS markaları için landing tasarımı\n40+ B2B proje · ClearPath sahibi\nProje için DM → PROJE yaz'" },
+        { title:"Yerel Kuaför", body:"'İzmir Bostanlı balayaj + fön 💇‍♀️\n5 yıl salon + 900+ mutlu müşteri\nRandevu DM → linkte adres ⬇️'" },
+        { title:"Yazılım Eğitmeni", body:"'Junior devlerini senior yapan sistem\n12 yıl backend + 3 kitap yazarı\nÜcretsiz rehber → linkte ⬇️'" },
+        { title:"Kişisel Antrenör", body:"'Ofis çalışanları için ev sporu 🏋️\n6 yıl eğitmen · 640+ öğrenci\nSana özel plan → DM: PLAN'" },
+        { title:"Danışman", body:"'Yeni müdürlerin ilk 90 gün rehberi\n15 yıl kurumsal + 2 kitap\nÜcretsiz denetim → linkte ⬇️'" }
+      ]},
+      { type:"h", text:"Kanıt Ekleme Yöntemleri" },
+      { type:"table",
+        headers:["Kanıt Türü","Örnek","Etki"],
+        rows:[
+          ["Deneyim Yılı","'12 yıl deneyim'","Otorite işareti"],
+          ["Müşteri Sayısı","'640+ mutlu müşteri'","Sosyal kanıt"],
+          ["Sertifika / Unvan","'CFA · MBA'","Uzmanlık mühürü"],
+          ["Yayın / Kitap","'2 kitap yazarı'","Prestij"],
+          ["Medya","'Forbes 30U30'","3. taraf onayı"],
+          ["Ortaklık","'Ex-Google · Ex-McKinsey'","Şirket sermayesi"],
+          ["Coğrafya","'Bursa el yapımı'","Yerel güven"]
+        ]
+      },
+      { type:"h", text:"Emoji Kullanımı · Ölçülü ve Anlamlı" },
+      { type:"p", text:"Emojiler bio'da <strong>satır ayırıcı</strong> ve <strong>görsel dikkat</strong> için işe yarar. Ama 5+ emoji bulutu profesyonellik kaybettirir. Kural: her satırda en fazla 1 emoji + son satırda 1 yön okuyla (⬇️ ⬆️ ➡️). Sektör uyumlu emoji: cilt bakım için 🌿, spor için 💪, finans için 📈." },
+      { type:"cards", items:[
+        { title:"Yön Okuyor", body:"⬇️ ⬆️ ➡️ — link/CTA vurgusu" },
+        { title:"Sektör Sembol", body:"🌿 💪 📈 ✂️ 🎨 — hızlı sektör tanıma" },
+        { title:"Doğrulama", body:"✅ ✓ — güven işareti, sertifika" },
+        { title:"Sayısal Vurgu", body:"⭐ 4.9/5 · 🏆 vs" },
+        { title:"Ayırıcı", body:"· | — satır içi görsel ayrım" }
+      ]},
+      { type:"h", text:"Bio Yazımında Uzun/Kısa Denge" },
+      { type:"p", text:"Instagram bio 150 karakter sınırı ile <strong>fazla söz söyleyemezsin, az söz söylersen boş görünürsün</strong>. İdeal: 110-140 karakter. 3 satırlık düzen; her satır 30-45 karakter. Karakter sayımı için browser'da 'F12 → Console' veya online karakter sayacı." },
+      { type:"h", text:"Bio Satır Sonu · Enter Kullanımı" },
+      { type:"steps", items:[
+        { title:"1. Bio'yu bir metin editörde yaz", body:"Instagram doğrudan Enter'a izin vermez." },
+        { title:"2. Enter ile satırları ayır", body:"3 satırlık düzen için 2 enter." },
+        { title:"3. Kopyala + Yapıştır", body:"Instagram bio alanına yapıştır." },
+        { title:"4. Kaydet", body:"Satır aralıkları korunur; profil düzgün görünür." }
+      ]},
+      { type:"h", text:"Yaygın Bio Yazım Hataları" },
+      { type:"prosncons",
+        pros:["3 satır düzen: kime + kanıt + CTA","Somut rakam ve isim","Sektöre uygun 2-3 emoji","Net anahtar kelime","Tek net CTA (DM veya link)"],
+        cons:["'Yaşamı seven ruh' gibi klişe","6+ emoji dizisi","Sadece unvan (Danışman)","Rakam / kanıt olmadan iddia","CTA yok, kullanıcı ne yapacağını bilmiyor"]
+      },
+      { type:"vaka",
+        title:"Muhasebeci · Bio Formülüyle 3 Katı DM",
+        baglam:"Muhasebeci bio: 'Sayılarla dost olan mali müşavir 📊'. 3.400 takipçi, ayda 5-8 DM.",
+        analiz:"Formül uygulandı: Satır 1 'E-ticaret girişimcilerine KDV + vergi sistemi'. Satır 2 '11 yıl deneyim · 220+ mükellef ✓'. Satır 3 'Vergi denetim raporu → DM: DENETIM'. Kullanıcı adı '@mert.eticaret.mali' oldu.",
+        sonuc:"7 hafta sonra: ayda 5-8 DM → 24-32. Instagram arama sonuçlarında 'e-ticaret muhasebe' aramasında ilk 5'e girdi. Aynı hizmet, aynı fiyat — bio çıkışın olduğu profil."
+      },
+      { type:"takeaways", items:[
+        "Bio yeteneğe değil formüle bağlıdır — 3 satır: kime + kanıt + CTA.",
+        "Klişeler ('yaşamı seven', 'ilham veren') anonimliğin göstergesidir.",
+        "Somut rakam + isim + coğrafya kanıtı otorite üretir.",
+        "Emoji ölçülü kullan: her satırda max 1, yön oku son satırda.",
+        "İdeal karakter: 110-140; 3 satır düzeni; enter ile satır ayrımı."
+      ]}
+    ]
+  },
+
+  /* 6 */
+  { id:"cta-link", shortTitle:"CTA ve Link",
+    title:"CTA ve <em>Link</em> · Satışa Açılan Kapı",
+    lead:"Bio'nun son satırı ve link, satışın kapıdır. Kullanıcı bio'yu okudu, ikna oldu, sonra ne yapacak? CTA net değilse yapmaz — profilden çıkar. Doğru CTA + doğru link, aynı takipçinin dönüşüm oranını 3-5 katına çıkarır.",
+    blocks:[
+      { type:"h", text:"CTA Nedir · Neden Kritik?" },
+      { type:"p", text:"CTA (Call-to-Action) yani <strong>eylem çağrısı</strong>; kullanıcıya 'şimdi ne yapmalısın' der. Beyin belirsizlikten kaçar; yönlendirilmediği zaman en kolay eylemi seçer — çıkış. Bio'nda net bir eylem yoksa profil ziyareti gerçek anlamda 'boşa akmış trafik'tir." },
+      { type:"callout", title:"3 Saniye CTA Kuralı", text:"Bio son satırını okuyan bir kullanıcı <strong>3 saniyede ne yapması gerektiğini</strong> anlayabilmeli. 'İletişim için bize ulaşın' — belirsiz. 'DM ile DENETIM yaz' — net. 3 saniye kuralı geçemeyen her CTA satış kaybıdır." },
+      { type:"h", text:"5 CTA Türü · Amaca Göre Seçim" },
+      { type:"cards", items:[
+        { title:"DM CTA", body:"'DM: FIYAT' · Konuşmayı başlatır. Hizmet için ideal." },
+        { title:"Link CTA", body:"'Linke bas ⬇️' · Trafiği landing'e alır. E-ticaret + lead magnet." },
+        { title:"Kaydetme CTA", body:"'Sonra bakmak için kaydet' · İçerik hesapları için." },
+        { title:"Etkileşim CTA", body:"'Yorumlarda söyle' · Topluluk / soru için." },
+        { title:"Randevu CTA", body:"'Randevu → linkte takvim ⬇️' · Yerel hizmet + koç." }
+      ]},
+      { type:"h", text:"Kelime Tetikleyicili DM (Keyword DM)" },
+      { type:"p", text:"'DM ile DENETIM yaz' gibi tetikleyici kelimeler; DM'e gelen mesajı <strong>otomatik olarak segmente</strong> etmenizi sağlar. Meta Business Suite veya ManyChat üzerinden 'DENETIM' anahtar kelimesi geldiğinde otomatik cevap gönderebilirsiniz. Bu bio CTA'sını satış otomasyonuna bağlar." },
+      { type:"table",
+        headers:["Anahtar Kelime","Ne İçin","Otomatik Cevap"],
+        rows:[
+          ["DENETIM","Ücretsiz denetim talebi","Denetim formu linki + hoşgeldin"],
+          ["FIYAT","Fiyat bilgisi","Fiyat listesi PDF + soru al"],
+          ["SIPARIS","Sipariş oluşturma","Ürün kataloğu + WhatsApp yönlendir"],
+          ["REHBER","Ücretsiz rehber","PDF gönderim + e-mail kaydı"],
+          ["RANDEVU","Randevu almak","Takvim linki + tercih sor"],
+          ["BILGI","Genel bilgi","SSS + yön verici sorular"]
+        ]
+      },
+      { type:"h", text:"Bio Link · Instagram'ın Tek Çıkışı" },
+      { type:"p", text:"Instagram bio linki, profilinizden <strong>dış dünyaya tek yasal kapı</strong>dır (post içi link Instagram engellenir). Doğru kullanıldığında; profil ziyaretinin %20-35'ini kendi sitene, formuna veya WhatsApp'a yönlendirebilirsin. Yanlış kullanıldığında; ziyaretlerin sadece %2-5'i tıklar." },
+      { type:"h", text:"3 Link Stratejisi" },
+      { type:"cards", items:[
+        { title:"Doğrudan Link (Yüksek Dönüşüm)", body:"Direkt WhatsApp veya ödeme sayfası. Tek amaçlı, sıfır sürtünme." },
+        { title:"Landing Menü (Linktree, Beacons)", body:"3-5 seçenek. E-ticaret gibi çeşitli ürün varsa." },
+        { title:"Kendi Mini Site", body:"Kendi domainin üzerinde; marka + retargeting + SEO." }
+      ]},
+      { type:"callout", title:"Az Seçenek = Çok Tıklama", text:"Linktree'de 12 link listelemek 12 linkin de tıklanmaması demektir. <strong>Karar yorgunluğu</strong> (decision fatigue) mobilde 3 katına çıkar. Kural: max 3-5 seçenek; her biri net faydayı söyleyen etiketle." },
+      { type:"h", text:"Bio Link Araçları · Karşılaştırma" },
+      { type:"table",
+        headers:["Araç","Güçlü Yön","Ücret","Kimin İçin"],
+        rows:[
+          ["Doğrudan URL","Sıfır sürtünme","Ücretsiz","Tek ürün / hizmet"],
+          ["Linktree","Hızlı kurulum","Ücretsiz + Pro","Çoklu link, sade"],
+          ["Beacons","Analitik + satış","Ücretsiz + Pro","İçerik üreticileri"],
+          ["Stan Store","Dijital ürün satışı","Ücretli","Kurs, e-kitap satan"],
+          ["Kendi Landing","Piksel + SEO + branding","Yıllık site + host","Ölçek + reklam"],
+          ["WhatsApp Direkt","Anlık sohbet","Ücretsiz","Hizmet + yerel iş"]
+        ]
+      },
+      { type:"h", text:"WhatsApp Bio Link · Türkiye Kartı" },
+      { type:"p", text:"Türkiye'de bio linki en yüksek dönüşen hedef <strong>WhatsApp direkt sohbet linki</strong>dir. Kullanıcı Instagram'dan WhatsApp'a saniyesinde geçer, ilk mesaj hazır beklerse konuşma başlar. Link formatı: <em>https://wa.me/905XXXXXXXXX?text=Merhaba,%20bilgi%20almak%20istiyorum</em>. Ön yazılı mesaj konuşmayı hızlandırır." },
+      { type:"h", text:"UTM Etiketi · Trafiği Ölç" },
+      { type:"steps", items:[
+        { title:"utm_source", body:"'instagram' — trafiğin geldiği platform." },
+        { title:"utm_medium", body:"'bio' — bio'dan mı, story'den mi?" },
+        { title:"utm_campaign", body:"'ekim2026' — hangi ay/kampanya?" },
+        { title:"utm_content", body:"'bio_v2' — hangi versiyon bio?" }
+      ]},
+      { type:"p", text:"Örnek link: <em>site.com/rehber?utm_source=instagram&utm_medium=bio&utm_campaign=ekim2026&utm_content=v2</em> — Google Analytics 4'te 'Instagram bio ile kaç kişi geldi, kaçı satın aldı' netleşir. UTM olmadan ölçüm yok, ölçüm olmadan optimize yok." },
+      { type:"h", text:"Link Kısaltma · Estetik + İşlevsel" },
+      { type:"p", text:"Uzun UTM'li link biyoda çirkin görünür. <strong>bit.ly, tinyurl.com veya rebrandly.com</strong> ile 'aygulhoca.com/rehber' gibi güzel bir link oluşturulabilir. Tıklama sayıları da bu araçlarda görülür — hem estetik hem analitik." },
+      { type:"callout", title:"Doğru CTA + Doğru Link = Dönüşüm", text:"Bio CTA'sı ile link hedefi <strong>bire bir uymalı</strong>. 'DM: SIPARIS' CTA'sı varken link e-ticaret ana sayfasına gidiyorsa uyumsuzluk. CTA yönlendirmesi ile link vaadi aynı olmalı. Bu tutarlılık dönüşüm oranını 2-3 katına çıkarır." },
+      { type:"vaka",
+        title:"Butik Terapist · WhatsApp Direct Link ile 4× Randevu",
+        baglam:"Terapist bio linki olarak Linktree kullanıyor: 4 farklı link (blog, hakkımda, randevu, iletişim). Ayda 6-8 randevu.",
+        analiz:"Linktree kaldırıldı, tek link: WhatsApp direct (ön mesaj: 'Merhaba, randevu almak istiyorum. Yaşım ..., konum ..., tarih tercihim ...'). Bio CTA: 'Randevu için ⬇️ hemen WhatsApp'.",
+        sonuc:"4 hafta: link tıklama oranı %8 → %31, aylık randevu 6-8 → 28-34 (4× büyüme). Aynı profil, aynı trafik. Fark: <em>sürtünmesiz tek amaçlı link</em>."
+      },
+      { type:"takeaways", items:[
+        "CTA olmayan bio, boşa akan trafiktir; her ziyaret bir 'ne yap' cevabına muhtaç.",
+        "3 saniye CTA testi: eylemin ne olduğu 3 saniyede anlaşılmalı.",
+        "Tetikleyici DM kelimeleri (DENETIM, SIPARIS) otomasyona bağlar.",
+        "Bio linki tek amaçlı ise dönüşüm 5-10 katına çıkar; çoklu link karar yorgunluğu yaratır.",
+        "Türkiye'de WhatsApp Direct link en yüksek dönüşen bio link hedefidir."
+      ]}
+    ]
+  },
+
+  /* 7 */
+  { id:"highlights", shortTitle:"Öne Çıkan Hikayeler",
+    title:"Öne Çıkan <em>Hikayeler</em> · Dijital Menü",
+    lead:"Öne çıkan hikayeler; profilinizde bio'dan sonraki en görünür alandır ve kalıcıdır. 24 saatte kaybolmaz, orada bekler. Doğru kurulmuş öne çıkan hikayeler = 'her zaman açık dijital vitrin' anlamına gelir; her ziyaretçi menüyü görür.",
+    blocks:[
+      { type:"h", text:"Neden Öne Çıkan Hikayeler?" },
+      { type:"p", text:"Instagram hikayeleri 24 saat sonra kaybolur. <strong>Öne çıkanlara</strong> sabitlediğinde ise kalıcı olur ve profilde bio'nun hemen altında dijital bir menü oluşturur. Kullanıcı profilinize düştüğünde bio okumadan bile öne çıkanlarla ne yaptığınızı anlayabilir. Bu; yorulmadan çalışan bir satış ekibi gibi." },
+      { type:"callout", title:"Kural · 5-8 Kategori", text:"Öne çıkan hikaye sayısı <strong>5-8 arasında</strong> ideal. 3'ten az → profil boş görünür; 10+ → seçim yorgunluğu, kullanıcı hangisine bakacağını bilemez. Instagram profil ekranında ilk sırada 4-5 tanesi görünür, geri kalanı kaydırılır." },
+      { type:"h", text:"8 Standart Öne Çıkan Kategorisi" },
+      { type:"cards", items:[
+        { title:"Ürün / Hizmet", body:"Ne satıyorsun? Fiyat aralığı, paket, öne çıkan fayda." },
+        { title:"Yorumlar / Referans", body:"Müşteri DM ekranı, WhatsApp mesajı, video testimonial." },
+        { title:"Nasıl Sipariş", body:"3 adımda süreç: DM → seçim → ödeme. Sürtünmeyi kaldırır." },
+        { title:"SSS · Sık Sorulanlar", body:"Kargo, iade, ödeme, süreç — itiraz kırıcı." },
+        { title:"Öncesi / Sonrası", body:"Somut dönüşüm. Cilt, tasarım, kilo, sonuç işleri için altın." },
+        { title:"Arkadaki İnsan", body:"Kurucu, atölye, süreç. Güven inşası." },
+        { title:"Kampanya / İndirim", body:"Aktif teklifler, sınırlı sürelilik, geri sayım." },
+        { title:"Blog / Rehber", body:"Ücretsiz değer içerikleri, lead magnet ekleri." }
+      ]},
+      { type:"h", text:"Öne Çıkan Kapak Tasarımı · Görsel Kimlik" },
+      { type:"p", text:"Öne çıkanlar dizisi <strong>bir estetik bütün</strong> oluşturmalı. Tutarlı: aynı renk, aynı font, aynı ikon stili. Kapak stilleri: (a) simge + kelime, (b) sadece simge, (c) sadece kelime. En popüler: minimalist simgeler + marka rengi arka plan." },
+      { type:"cards", items:[
+        { title:"Simge + Kelime", body:"Küçük ikon üstte, alt yazı altta. Canva'da 5 dakikada." },
+        { title:"Yalnız Simge", body:"Sadece ikon, en minimal. Marka olgunlaşmış hesap için." },
+        { title:"Kelime Ağırlıklı", body:"'YORUM', 'SSS', 'ÜRÜN' — kelime + tek renk." },
+        { title:"Fotoğraf + Overlay", body:"Yumuşak fotoğraf + yarı saydam renk + yazı." },
+        { title:"Sıralı Numara", body:"'01', '02', '03' — modern, minimalist." }
+      ]},
+      { type:"h", text:"Kapak Yapımı · Adım Adım (Canva)" },
+      { type:"steps", items:[
+        { title:"1. Canva > 'Instagram Story' Şablonu", body:"1080×1920 piksel, dikey format." },
+        { title:"2. Marka Renginle Arka Plan", body:"Tek renk düz veya çok hafif gradient." },
+        { title:"3. Merkeze Simge / Metin", body:"Canva Elements'ten line icon seç, marka rengiyle uyumlu." },
+        { title:"4. Alt Yazı (İsteğe Bağlı)", body:"Kısa etiket 8-12 karakter." },
+        { title:"5. Kadraj Kontrolü", body:"Instagram yuvarlak keser; merkezi güvenli alanda kalsın." },
+        { title:"6. 5-8 Kategoriye Aynı Şablon", body:"Sadece simge değişsin, arka plan sabit." },
+        { title:"7. PNG İndir", body:"Kaliteli, saydam olmadan." },
+        { title:"8. Instagram Yükle", body:"Hikayeyi arşive ekle → öne çıkana taşı → kapak seç." }
+      ]},
+      { type:"h", text:"İçerik Sıralaması · Satış Etkisi" },
+      { type:"table",
+        headers:["Sıra","Kategori","Sebep"],
+        rows:[
+          ["1","Ürün / Hizmet","İlk gözde ne sattığını göster"],
+          ["2","Yorumlar","İkinci gözde güven kur"],
+          ["3","Nasıl Sipariş","Aksiyon yolunu netleştir"],
+          ["4","SSS","İtiraz kırıcı, karar hızlandırıcı"],
+          ["5","Öncesi / Sonrası","Somut sonucu göster"],
+          ["6+","Ek kategoriler","Blog, kurucu hikayesi, kampanya"]
+        ]
+      },
+      { type:"callout", title:"İlk 3'ün Gücü", text:"Kullanıcı profilinize düştüğünde <strong>öne çıkanların ilk 3'üne</strong> daha uzun bakar. En önemli 3 kategori: Ürün + Yorumlar + Nasıl Sipariş. Bu 3'ü olmayan profil, satış sürecinin başındaki 3 kilit soruyu cevaplamıyor demektir." },
+      { type:"h", text:"Öne Çıkan İçeriği · Güncelleme Ritmi" },
+      { type:"steps", items:[
+        { title:"Ürün / Hizmet", body:"Ayda 1 güncelle · yeni ürün eklendikçe." },
+        { title:"Yorumlar", body:"Haftada 1 yeni yorum ekle · kronolojik biriktir." },
+        { title:"Nasıl Sipariş", body:"3-6 ayda 1 güncelle · süreç değişikliğinde." },
+        { title:"SSS", body:"3 ayda 1 revize et · yeni sorular geldikçe." },
+        { title:"Kampanya", body:"Aktif kampanya süresi kadar; biterse arşive." },
+        { title:"Öncesi / Sonrası", body:"Ayda 1-2 yeni vaka ekle · portföy büyüsün." }
+      ]},
+      { type:"h", text:"Yaygın Öne Çıkan Hataları" },
+      { type:"prosncons",
+        pros:["5-8 net kategori, dijital menü mantığı","Tutarlı kapak tasarımı","Her kapakta kısa, açık etiket","İlk 3'te ürün + yorumlar + sipariş","Belirli bir güncelleme ritmi"],
+        cons:["20+ karışık, farklı stilde kapak","İçerik tek hikaye, birkaç saniyelik","Kapaklar farklı renk/font kombinasyonu","'Anılar' gibi kişisel/gereksiz kategoriler","1-2 yıldır güncellenmemiş içerik"]
+      },
+      { type:"vaka",
+        title:"Cilt Bakım Butiği · Öne Çıkanlarla %50 Fazla DM",
+        baglam:"Butik hesabı 6.800 takipçi, öne çıkanlar 22 tane karışık — 'yaz', 'sonbahar', 'anılar', 'seyahat', 'ürünler' vs. Kullanıcı geldiğinde ne sattığını bulamıyor.",
+        analiz:"Öne çıkanlar 22'den 6'ya indirildi: Ürünler → Yorumlar → Sipariş → SSS → Cilt Tanı → Öncesi/Sonrası. Kapaklar minimal line-icon + marka rengi (bej) sabit hâle getirildi.",
+        sonuc:"6 hafta: aylık DM %52 arttı, 'nasıl sipariş vereceğim' sorusu %90 azaldı (öne çıkanda cevap var). Kullanıcı profilinde ortalama süresi 5 sn → 12 sn. <em>Kalıcı vitrin</em> etkisi."
+      },
+      { type:"takeaways", items:[
+        "Öne çıkan hikayeler her zaman açık dijital menüdür — bio'dan sonraki en görünür alan.",
+        "5-8 kategori ideal; 3'ten az boş görünür, 10+ karar yorgunluğu.",
+        "İlk 3: Ürün + Yorumlar + Nasıl Sipariş — satış sürecinin 3 kilit sorusu.",
+        "Tutarlı kapak tasarımı marka görsel kimliğinin bir parçasıdır.",
+        "Belirli güncelleme ritmi olan öne çıkan, canlı bir vitrindir."
+      ]}
+    ]
+  },
+
+  /* 8 */
+  { id:"first9", shortTitle:"İlk 9 Kare",
+    title:"İlk <em>9 Kare</em> · Vitrin Kurulumu",
+    lead:"Bio okundu, öne çıkanlara bakıldı, sıra ilk 9 kareye. Bu 9 post; profilin görsel imzasıdır. Kaotik bir grid = amatör hissi. Planlı bir grid = 'ciddi marka' hissi. İlk 9 kare uzun vadeli algının %60'ını belirler.",
+    blocks:[
+      { type:"h", text:"9 Kare Neden Bu Kadar Önemli?" },
+      { type:"p", text:"Kullanıcı profilinize düştüğünde bio'yu okur, öne çıkanları tarar, sonra <strong>gözü ilk 9 kareye kayar</strong>. Bu 9 kare; feed'inizin ilk gösteriliş anıdır. Karışıksa 'bu marka ne yapıyor?' der ve çıkar. Düzenliyse 'burada bir sistem var' hisseder ve takibe eğilim gösterir. Görsel disiplinin en yüksek etkisi burada." },
+      { type:"callout", title:"Grid Etkisi", text:"Instagram'da <strong>3 sütunlu grid</strong> her zaman 3'e 3 blok olarak izlenir. Kullanıcı 1 postu değil, üçlü grubu görür. Buna göre 3 post biraradaymış gibi düşünülmeli — renk uyumu, konu geçişi, ton dengesi." },
+      { type:"h", text:"İlk 9 Kare Kompozisyonu · Denge Tablosu" },
+      { type:"table",
+        headers:["Kare Türü","Görev","İdeal Sayı (İlk 9)"],
+        rows:[
+          ["Teklif / Ürün","Ne sattığını göster","2-3"],
+          ["Sosyal Kanıt","Yorum, öncesi-sonrası","2"],
+          ["Eğitici","Otorite kurar, kaydettirir","2"],
+          ["Marka Hikayesi","Arkasındaki insan","1"],
+          ["Süreç / Nasıl Çalışır","Beklenti yönetimi","1"]
+        ]
+      },
+      { type:"h", text:"Grid Estetiği · 4 Yaygın Stil" },
+      { type:"cards", items:[
+        { title:"Renk Paleti Sabit", body:"Aynı 3-4 tondan içerik. Zamanla marka renginin 'akışı' oluşur." },
+        { title:"Konu Sıralaması", body:"1. Teklif, 2. Kanıt, 3. Eğitici — düzenli rotasyon." },
+        { title:"Şablon Bazlı", body:"Sabit tasarım şablonları; başlık, tipografi tutarlı." },
+        { title:"Damalı Grid", body:"1'inci beyaz, 2'nci renkli, 3'ncü beyaz — düzenli görsel ritim." }
+      ]},
+      { type:"h", text:"Fotoğraf Stili · Tutarlı Bakış" },
+      { type:"steps", items:[
+        { title:"1. Işık Yönü Aynı", body:"Yumuşak, doğal ışık; hepsinde benzer saat / pencere yönü." },
+        { title:"2. Renk Sıcaklığı Sabit", body:"Sıcak (sarımsı) veya soğuk (mavimsi) — birini seç, ondan sapma." },
+        { title:"3. Kadraj Merkezi", body:"Ürün merkezde mi, üstte mi, altta mı? Tutarlı." },
+        { title:"4. Arka Plan Tarzı", body:"Sade tek renk, doğal doku, veya minimal seti." },
+        { title:"5. Filtre / Preset", body:"Lightroom / VSCO ile aynı preset her fotoğrafta." },
+        { title:"6. İnsan Yüzü Sıklığı", body:"3-4 postta 1'i insan yüzü — bağ yakalayan post." }
+      ]},
+      { type:"h", text:"Feed Planlama Araçları" },
+      { type:"cards", items:[
+        { title:"Later", body:"Sürükle-bırak grid önizleme; profesyonel." },
+        { title:"Planoly", body:"Görsel takvim; küçük hesaplar için pratik." },
+        { title:"Preview App", body:"Mobil öncelik, ücretsiz sürüm iyi." },
+        { title:"UNUM", body:"Estetik odaklı, sıralama denemesi kolay." },
+        { title:"Meta Business Suite", body:"Instagram + Facebook ortak, resmi araç." },
+        { title:"Notion Takvim", body:"Ücretsiz alternatif; görselli aylık düzen." }
+      ]},
+      { type:"h", text:"9 Kare Yeniden Kurulumu · 4 Haftalık Plan" },
+      { type:"steps", items:[
+        { title:"Hafta 1 · Denetim + Karar", body:"Mevcut 9 kareye bak. Konu dengesi ne? Renk tutarlılığı? Şablon var mı?" },
+        { title:"Hafta 2 · Yeni Şablon Oluştur", body:"3-4 post şablonu (Canva). Ürün, yorumlar, eğitici, hikaye — her biri için tasarım." },
+        { title:"Hafta 3 · İlk 4 Post Üret", body:"Yeni şablonla üret; 2 gün ara ile yayınla." },
+        { title:"Hafta 4 · Sonraki 5 Post + Denge", body:"9 kare tamamlanır; grid görünüşünü kontrol et." }
+      ]},
+      { type:"callout", title:"'Grid Reset' Tekniği", text:"Mevcut feed'in tamamen dağınıksa; 9 tane 'saydam' post ekleyerek eski postları grid'in dışına itebilirsin — böylece yeni 9 kare temiz başlar. Ancak bu <strong>agresif</strong> bir tekniktir; eski takipçilerin şaşırmasına sebep olabilir. Alternatif: yavaş yavaş 9 hafta içinde grid'i yenilemek." },
+      { type:"h", text:"Grid Ölçütleri · Yeni Ziyaretçi Nasıl Görür?" },
+      { type:"stats", items:[
+        { value:"5 sn", label:"9 kareye bakma süresi" },
+        { value:"%80", label:"Grid uyumu takip kararı üzerindeki etkisi" },
+        { value:"3'e 3 blok", label:"Görsel algılama şekli" },
+        { value:"12 ay", label:"İlk 9 karenin kalıcı algı yaratma süresi" }
+      ]},
+      { type:"h", text:"9 Kareyi Test Et · Bulanık Test" },
+      { type:"p", text:"Bir kolay test: <strong>profilinin ekran görüntüsünü al, gözlerini kısarak bak</strong> (veya Instagram profil ekranına 5 metre uzaklıktan). Detaylar gitsin, sadece renkler ve dokular kalsın. Uyumlu bir palette görünüyor mu, yoksa rastgele mi? Bulanık test geçen grid, netlikte kesin geçer." },
+      { type:"h", text:"Yaygın Grid Hataları" },
+      { type:"prosncons",
+        pros:["Sabit renk paleti (3-4 ton)","Şablon bazlı tasarım","Konu rotasyonu (ürün/kanıt/eğitici)","3'e 3 blok görsel denge","Aynı fotoğraf preset'i / filtre"],
+        cons:["Her postta farklı renk / stil","Aynı 3 renk arka arkaya (tekdüzelik)","Sadece ürün fotoğrafı (sıkıcı)","Her postta farklı tipografi","Ekran görüntülü karışık kaynaklar"]
+      },
+      { type:"vaka",
+        title:"Doğal Kozmetik Markası · Grid Yeniden Kurulumu",
+        baglam:"Marka 8 aydır 'her post farklı stilde' — bir gün ürün, bir gün alıntı, bir gün grup fotoğrafı, bir gün ekran görüntü. 3.100 takipçi, aylık artış 20-30 kişi.",
+        analiz:"9 kare plan hazırlandı: 3 ürün (bej ton), 2 yorum (krem şablon), 2 eğitici (aynı Canva şablon), 1 marka hikayesi (kurucu), 1 süreç videosu. Renk paleti bej + krem + zeytin yeşili sabitlendi. Tüm postlar aynı Lightroom preset'i ile.",
+        sonuc:"4 hafta sonra: aylık takip artış 20-30 → 140-180, profil ziyareti 2× büyüdü, kaydetme oranı 3 katına çıktı. Grid şimdi 'estetik ve satan' hissini birlikte veriyor. <em>Görsel disiplinin</em> etkisi net."
+      },
+      { type:"takeaways", items:[
+        "İlk 9 kare uzun vadeli algının %60'ını belirler.",
+        "Grid 3'e 3 blok olarak algılanır; postlar üçlü grup içinde düşünülmeli.",
+        "Denge: 2-3 ürün + 2 kanıt + 2 eğitici + 1 hikaye + 1 süreç.",
+        "Renk + filtre + şablon tutarlılığı 'ciddi marka' hissini üretir.",
+        "Bulanık test ile grid uyumu 5 saniyede kontrol edilebilir."
+      ]}
+    ]
+  },
+
+  /* 9 */
+  { id:"test", shortTitle:"Bio Testi",
+    title:"Bio <em>Testi</em> · Ölç, Kıyasla, İyileştir",
+    lead:"Bio bir kez yazılıp unutulmaz; sürekli test edilir. Aynı takipçi tabanında 3 farklı bio 3 farklı sonuç üretir. Bu bölüm, bio'nu bilimsel olarak test edip en iyi versiyonu bulacağın sistemi kurar.",
+    blocks:[
+      { type:"h", text:"Neden Bio Test Etmeli?" },
+      { type:"p", text:"'İyi görünen' bio ile 'iyi dönüşen' bio farklı şeylerdir. Bazen çirkin bir bio; sade, açık ve net olduğu için 2 kat daha çok satar. Test etmeden 'işte en iyi bio bu' varsayımı; kişisel zevkin dayatılmasıdır. <strong>Veri konuşur, zevk değil</strong>." },
+      { type:"callout", title:"Kural · Aynı Anda Tek Değişken", text:"Bio testinde bilimsel olmak zorunlu. Aynı anda 3 şeyi (metin + link + öne çıkanlar) değiştirirsen hangisinin işe yaradığını bilemezsin. <strong>Bir seferinde tek değişken</strong>; 7-14 gün bekle; sonucu ölç; sonra bir sonraki değişkene geç." },
+      { type:"h", text:"Bio Metriği · Neyi Ölç?" },
+      { type:"table",
+        headers:["Metrik","Anlamı","Nerede Bakılır"],
+        rows:[
+          ["Profil Ziyareti","Kaç kişi bio'yu gördü","Instagram Insights"],
+          ["Takip / Ziyaret Oranı","Ziyaretin %'i takipçiye döndü","(Yeni takip ÷ ziyaret) × 100"],
+          ["Bio Link Tıklama","Kaç kişi linke bastı","Instagram Insights"],
+          ["Link CTR","(Tıklama ÷ ziyaret) × 100","Elle hesap"],
+          ["DM Sayısı (Anahtar Kelime)","Kaç DM CTA ile geldi","Meta Business Suite"],
+          ["Konuşmadan Satışa","DM'in satışa dönüşme %'si","Kendi CRM / not"]
+        ]
+      },
+      { type:"h", text:"Sağlıklı Aralıklar · Kıyaslama Tablosu" },
+      { type:"stats", items:[
+        { value:"%15-30", label:"Ziyaret → Takip oranı (sağlıklı)" },
+        { value:"%3-8", label:"Bio link tıklama oranı (kötü)" },
+        { value:"%20-35", label:"Bio link tıklama oranı (optimize)" },
+        { value:"%5-15", label:"DM ile satış dönüşümü (iyi)" }
+      ]},
+      { type:"h", text:"Bio A/B Testi Kurulumu · 3 Kural" },
+      { type:"steps", items:[
+        { title:"1. Bio A Versiyonu · 7-14 Gün", body:"Mevcut bio'nu ölç. Baseline metrikleri kaydet." },
+        { title:"2. Bio B Versiyonu · 7-14 Gün", body:"Sadece bir değişiklik: örneğin CTA'yı 'DM' → 'Linke bas'." },
+        { title:"3. Sonuçları Kıyasla", body:"Hangi versiyon daha yüksek tıklama / DM / takip getirdi?" },
+        { title:"4. Kazananı Sabitle", body:"Bir sonraki test için baseline haline gelir." },
+        { title:"5. Bir Sonraki Değişkene Geç", body:"Örneğin bio 1. satırını yeniden yaz." }
+      ]},
+      { type:"callout", title:"Test Kalibrasyonu", text:"Her test <strong>en az 500-1.000 profil ziyareti</strong> ile ölçülmeli. Az veri, yanıltıcı sonuç verir. Küçük hesaplar için 7 gün yetmezse 14 güne çıkarılır. Test sırasında büyük trafik dalgalanmalarına neden olan diğer değişiklikler (viral post, reklam kampanyası) sonuçları bozar." },
+      { type:"h", text:"Test Edilecek Değişkenler · Öncelik Sırası" },
+      { type:"steps", items:[
+        { title:"1. Bio 1. Satırı", body:"'Kime + ne' cümlesi. En yüksek dönüşüm etkisi." },
+        { title:"2. CTA", body:"'DM: X' vs 'Linke bas ⬇️' — hangisi tıkatıyor?" },
+        { title:"3. Link Hedefi", body:"WhatsApp Direct vs Landing vs Linktree." },
+        { title:"4. Kanıt İfadesi", body:"'12 yıl deneyim' vs '640+ öğrenci' vs 'Ex-Google'." },
+        { title:"5. Emoji Sayısı ve Yeri", body:"Az mı çok mu; hangi satırda?" },
+        { title:"6. İsim Alanı Kelimeleri", body:"'Yönetici Koçu' vs 'Kariyer Koçu' — aramada hangisi çıkarıyor?" },
+        { title:"7. Öne Çıkan Sırası", body:"Ürün önce mi yorumlar önce mi?" }
+      ]},
+      { type:"h", text:"Instagram Insights · Bio Analitikleri" },
+      { type:"cards", items:[
+        { title:"Profil Ziyaretleri", body:"'Sen' tabında; haftalık ve aylık takip et." },
+        { title:"Bio Link Tıklama", body:"Instagram bunu sayar; her hafta not al." },
+        { title:"Ulaşılan Hesaplar", body:"Kaç yeni kişi seni gördü?" },
+        { title:"Etkileşim Türü", body:"Beğeni, yorum, kaydet, paylaş — bio değil, içerik analitiği." },
+        { title:"Erişim Kaynağı", body:"Feed, Explore, Hashtag, Profil — nereden geldi?" }
+      ]},
+      { type:"h", text:"Rakip Bio Analizi · İlham + Fark" },
+      { type:"p", text:"Sektörünüzde iyi çalışan 5-10 profilin bio'sunu incele. Ne yapıyorlar, ne yapmıyorlar, hangi CTA kullanıyor, hangi link hedefi, hangi öne çıkanlar. Amaç <strong>kopyalamak değil</strong>, kalıpları görmek + kendi fark noktanı belirlemek. 'Rakip yapıyor diye ben de' değil; 'rakip yapmadığı için ben yapmalıyım' bakışıyla." },
+      { type:"table",
+        headers:["İncelenen","Notlar Al","Fark İçin"],
+        rows:[
+          ["Bio 1. satır","Kelime seçimi, hedef","Sen daha spesifik ol"],
+          ["Kanıt cümlesi","Rakam, isim, ünvan","Sen daha somut ol"],
+          ["CTA","DM anahtar kelime var mı?","Sen daha net ol"],
+          ["Link hedefi","Landing / WhatsApp / Linktree","Sen daha az sürtünmeli ol"],
+          ["Öne çıkanlar","Kategori sayı ve stili","Sen daha organize ol"],
+          ["İsim alanı","Anahtar kelime","Sen daha aranabilir ol"]
+        ]
+      },
+      { type:"callout", title:"Aylık Optimizasyon Rutini", text:"Ayda 1 gün, 1 saat: metrikleri gözden geçir, en zayıf halkayı seç, 1 test kur, 14 gün bekle, karar ver. Bu <strong>küçük ama sürekli</strong> döngü 12 ayda bio'nu bilimsel olarak optimize eder. Ayda %5 bile iyileşme, yıllık %60+ dönüşüm artışı demektir." },
+      { type:"vaka",
+        title:"Yoga Eğitmeni · 4 A/B Testi ile 2 Katı Ders Kaydı",
+        baglam:"Eğitmen bio: 'Yoga ile huzur bul 🧘‍♀️'. Aylık 8-12 ders kaydı. Ne değiştirmesi gerektiğini bilmiyor.",
+        analiz:"4 test yapıldı. Test 1: Bio 1. satır 'Yoga ile huzur bul' → 'Ofis çalışanları için 15 dk sabah yogası'. Test 2: CTA 'linke bas' → 'DM: DERS'. Test 3: Link Linktree → WhatsApp Direct. Test 4: Öne çıkanlar 'motivasyon' → 'Dersler + Yorumlar + SSS'.",
+        sonuc:"3 ay sonra: aylık ders kaydı 8-12 → 22-28 (2×). En büyük katkı Test 1 (spesifik bio 1. satır). Test 2 ikinci en büyük etki. <em>Bilimsel yaklaşım</em> ile ne çalıştığını bildi, gereksiz değişikliği durdurdu."
+      },
+      { type:"takeaways", items:[
+        "Bio bir kez yazılıp unutulmaz; sürekli test ile büyür.",
+        "Aynı anda tek değişken; 7-14 gün gözlem; en az 500-1.000 profil ziyareti.",
+        "Öncelik: 1. satır → CTA → link → kanıt → emoji → isim alanı → öne çıkanlar.",
+        "Sağlıklı metrik: ziyaret → takip %15-30; link tıklama %20-35.",
+        "Ayda 1 saatlik optimizasyon rutini, yıllık %60+ iyileşme sağlar."
+      ]}
+    ]
+  },
+
+  /* 10 */
+  { id:"uygulama", shortTitle:"10 Dakika Uygulama",
+    title:"10 Dakikalık <em>Uygulama</em> · Sıfırdan Yap",
+    lead:"9 bölümde teoriyi kurdun; şimdi uygulamaya sıra geldi. Bu bölüm, öğrendiğin her şeyi 10 dakikalık bir uygulama planına indirger. Bugün, şu an, bu profil şablonuyla — bio'nu satışa hazır hâle getir.",
+    blocks:[
+      { type:"h", text:"10 Dakikalık Yol Haritası" },
+      { type:"cards", items:[
+        { title:"Dakika 0-2 · Hazırlık", body:"Kağıt + kalem + telefon Instagram profil ekranı." },
+        { title:"Dakika 2-4 · İsim + Kullanıcı Adı", body:"30 karakterlik isim alanı + kullanıcı adı kontrolü." },
+        { title:"Dakika 4-6 · Bio Metni", body:"3 satır formülü ile bio yaz." },
+        { title:"Dakika 6-7 · Link Ayarla", body:"WhatsApp Direct veya lead magnet linki." },
+        { title:"Dakika 7-9 · Öne Çıkan Kategorileri", body:"En kritik 5 kategoriyi ayarla." },
+        { title:"Dakika 9-10 · Test + Kontrol", body:"5-saniye testi ile son kontrol." }
+      ]},
+      { type:"callout", title:"Kural · Mükemmel Değil, Yayında", text:"Bu 10 dakikalık uygulama <strong>mükemmel bio üretmiyor</strong> — 'mevcut halinden %70 daha iyi' bir bio üretiyor. Kalan %30 ise haftalar içinde A/B testiyle olgunlaşır. 'Mükemmel olsun' diye 3 ay bekleyen; 3 ay boyunca mevcut kötü bio'nun trafik yakışını yaşar." },
+      { type:"h", text:"Dakika 0-2 · Hazırlık" },
+      { type:"steps", items:[
+        { title:"Kağıt + Kalem", body:"Yazılı çalışma; digital'e sonra geç." },
+        { title:"Profil Ekranını Aç", body:"Instagram > Profil > 'Profili Düzenle'." },
+        { title:"Şu Anki Durumu Not Al", body:"Bio, isim, link, öne çıkanlar — ekran görüntüsü al. 'Öncesi' olacak." },
+        { title:"Hedef Kitleni Yaz", body:"Tek cümle: 'X kişiler için Y çözerim' — bunun üzerine kuracaksın." }
+      ]},
+      { type:"h", text:"Dakika 2-4 · İsim + Kullanıcı Adı" },
+      { type:"steps", items:[
+        { title:"1. Anahtar Kelime Belirle", body:"Sektörünle ilgili 2-3 anahtar kelime yaz." },
+        { title:"2. Formül Seç", body:"'İsim · Niş' formatı en yaygın: 'Zeynep · Yönetici Koçu'." },
+        { title:"3. 30 Karaktere Uydur", body:"Emoji + · sembolü ile ayır." },
+        { title:"4. Kullanıcı Adını Kontrol Et", body:"Rakam / uzun mu? Değiştirmen gerekiyor mu?" },
+        { title:"5. Aramada Test", body:"Kendini Instagram aramada anahtar kelimeyle ara. Çıkıyor mu?" }
+      ]},
+      { type:"h", text:"Dakika 4-6 · Bio Metni Yazımı" },
+      { type:"steps", items:[
+        { title:"Satır 1 · Kime + Ne", body:"'[Hedef kitle] için [somut çözüm]'. Örn: 'Yeni yöneticilere ilk 90 gün sistemi'." },
+        { title:"Satır 2 · Kanıt + Fark", body:"'[Deneyim yılı] + [rakamsal kanıt] ✓'. Örn: '12 yıl kurumsal · 240+ öğrenci ✓'." },
+        { title:"Satır 3 · CTA", body:"'[Aksiyon] → [nasıl]'. Örn: 'Ücretsiz rehber → linkte ⬇️'." },
+        { title:"Karakter Sayımı", body:"Toplam 110-140 karakter arasında olsun." },
+        { title:"Satır Sonu Ekle", body:"Notes / Google Docs'ta yaz, enter'lı halde kopyala, Instagram'a yapıştır." }
+      ]},
+      { type:"h", text:"Dakika 6-7 · Link Ayarla" },
+      { type:"cards", items:[
+        { title:"Hizmet İşi", body:"WhatsApp Direct: <em>wa.me/905XX?text=Merhaba,bilgi almak istiyorum</em>" },
+        { title:"E-Ticaret", body:"Doğrudan ürün kataloğu veya en çok satan ürün sayfası" },
+        { title:"Danışman / Koç", body:"Ücretsiz rehber landing sayfası (lead magnet)" },
+        { title:"Yerel Hizmet", body:"Google Maps + WhatsApp linki (Linktree ile 2 seçenek)" },
+        { title:"İçerik Yaratıcı", body:"Newsletter veya YouTube kanal linki" }
+      ]},
+      { type:"h", text:"Dakika 7-9 · Öne Çıkan Kategoriler" },
+      { type:"steps", items:[
+        { title:"Kategori 1 · Ürün/Hizmet", body:"Ne sattığını gösteren 4-6 hikaye." },
+        { title:"Kategori 2 · Yorumlar", body:"En az 3 müşteri yorumu ekran görüntüsü." },
+        { title:"Kategori 3 · Nasıl Sipariş", body:"3 adım: DM → seçim → ödeme." },
+        { title:"Kategori 4 · SSS", body:"Kargo, iade, ödeme, süre — 5-6 soru." },
+        { title:"Kategori 5 · Öncesi/Sonrası veya Vaka", body:"En az 2 somut örnek." },
+        { title:"Kapak Tasarımı", body:"Bugün için basit: tek renk + kısa etiket. Canva'da 5 dk." }
+      ]},
+      { type:"h", text:"Dakika 9-10 · Son Kontrol + Test" },
+      { type:"prosncons",
+        pros:["Bio 1. satır kimin için olduğu net","İsim alanı anahtar kelime içeriyor","Foto 32 piksel testinden geçer","Link tek amaçlı ve net","Öne çıkanlar 5-8 arası, düzenli"],
+        cons:["Bio klişe cümle ('yaşam dolu ruh')","İsim alanı boş veya sadece adın","Foto uzak / kalabalık","Link 'ana sayfa' veya Linktree kalabalık","Öne çıkanlar 15+ karışık kategori"]
+      },
+      { type:"h", text:"5-Saniye Testi · Kime Sor?" },
+      { type:"steps", items:[
+        { title:"1. Bir Arkadaşa Sor", body:"Alanla ilgisi olmayan biri — daha objektif." },
+        { title:"2. Profili 5 Saniye Göster", body:"Ekran görüntüsü veya profil ekranı." },
+        { title:"3. 3 Soru Sor", body:"'Ne satıyor? Kime? Nereden başlarım?'" },
+        { title:"4. Cevaplara Bak", body:"Üçüne net cevap yoksa hangisi eksik? O element yeniden yaz." },
+        { title:"5. 3-5 Kişide Tekrarla", body:"Çoğunluk aynı yerde takılıyorsa problem sabit." }
+      ]},
+      { type:"callout", title:"Sonraki 30 Gün · Ne Yapmalı?", text:"Bugün 10 dakikalık uygulama <strong>başlangıç</strong>tır. Sonraki 30 gün: (1) Bio metriklerini haftalık kaydet, (2) Ayda 1 A/B test kur, (3) Öne çıkan içerikleri güncelle, (4) 5-saniye testini 3 kişide tekrarla. Bu döngü sürdürüldüğünde bio 3 ayda mükemmele yakınlaşır." },
+      { type:"h", text:"30 Günlük Profil Bakım Takvimi" },
+      { type:"table",
+        headers:["Hafta","Aksiyon","Süre"],
+        rows:[
+          ["Hafta 1","Metrik toplama başlangıç","5 dk"],
+          ["Hafta 2","Bio A/B test 1 · CTA","10 dk"],
+          ["Hafta 3","Öne çıkanları güncelle (yeni yorum)","15 dk"],
+          ["Hafta 4","Sonuçları kıyasla + kazanan versiyon","10 dk"],
+          ["Ay Sonu","Aylık rapor + sonraki test planı","20 dk"]
+        ]
+      },
+      { type:"vaka",
+        title:"Freelancer Yazılım Geliştirici · 10 Dakikada Toplam Dönüşüm",
+        baglam:"Freelance developer bio: 'Kod yazan biri 💻'. Kullanıcı adı '@ahmet1988'. Profil fotoğrafı grup selfie. 800 takipçi, hiç iş fırsatı gelmiyor.",
+        analiz:"10 dakikada uygulama: Foto → yakın plan portre. İsim → 'Ahmet · React & Next.js Freelancer'. Kullanıcı adı '@ahmet.dev'. Bio: 'Startup'lara MVP web + mobil / 8 yıl · 40+ proje ✓ / Proje için DM: MVP'. Link → WhatsApp Direct (ön mesaj: 'Merhaba, proje detaylarını iletmek istiyorum'). Öne çıkanlar: Projeler, Yorumlar, Süreç, Fiyatlandırma, SSS.",
+        sonuc:"3 hafta: DM sayısı 0 → 14, ilk 2 iş anlaşması. 4. hafta ay boyunca kesintisiz projeler geldi. Aynı yetenek, aynı deneyim — <em>satan profil şablonu</em> devreye girdi. Yıllar sonra da bu yapıya küçük iyileştirmelerle devam ediyor."
+      },
+      { type:"callout", title:"Eğitim Özeti · Sistemin Sonu", text:"10 bölüm boyunca profilinin her elementini tanıdın: neden bio, anatomisi, isim, foto, metin formülleri, CTA, öne çıkanlar, ilk 9 kare, test, uygulama. Şimdi elinde <strong>10 dakikada satışa hazır bio</strong> için tam bir şablon var. Bu şablon; her platformda (Instagram, TikTok, LinkedIn, Twitter) aynı mantıkla çalışır. Bio artık boş bir yazı değil, ölçülebilir bir <em>satış motoru</em>." },
+      { type:"takeaways", items:[
+        "10 dakika + doğru sistem = 'iyi bio'nun kaba versiyonu; kalan %30 A/B ile olgunlaşır.",
+        "Sıra: hazırlık → isim → bio metni → link → öne çıkanlar → 5-sn testi.",
+        "'Mükemmel' bio 3 ay bekletmek 3 ay bio'nun boşa akmasına neden olur.",
+        "Sonraki 30 gün: haftada 1 aksiyon → ayda 1 A/B testi → aylık rapor.",
+        "Bio bir kez yapılıp bitmez; sürekli iyileşen bir satış motorudur."
+      ]}
+    ]
+  }
+];
+
+/* ============ Render ============ */
+const esc = (s) => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function renderBlock(b) {
+  if (b.type === "h") return `<h3 class="ega-h3"><span class="ega-h3-bar"></span>${esc(b.text)}</h3>`;
+  if (b.type === "p") return `<p class="ega-p">${b.text}</p>`;
+  if (b.type === "callout") return `
+    <div class="ega-callout">
+      ${b.title ? `<div class="ega-callout-title">${esc(b.title)}</div>` : ""}
+      <div class="ega-callout-body">${b.text}</div>
+    </div>`;
+  if (b.type === "stats") return `
+    <div class="ega-stats">
+      ${b.items.map(it => `
+        <div class="ega-stat">
+          <div class="ega-stat-value">${esc(it.value)}</div>
+          <div class="ega-stat-label">${esc(it.label)}</div>
+        </div>`).join("")}
+    </div>`;
+  if (b.type === "cards") return `
+    <div class="ega-cards">
+      ${b.items.map((c, i) => `
+        <div class="ega-card">
+          <div class="ega-card-head">
+            <span class="ega-card-num">${String(i+1).padStart(2,"0")}</span>
+            <span class="ega-card-title">${esc(c.title)}</span>
+          </div>
+          <div class="ega-card-body">${esc(c.body)}</div>
+        </div>`).join("")}
+    </div>`;
+  if (b.type === "steps") return `
+    <div class="ega-steps">
+      ${b.items.map((s, i) => `
+        <div class="ega-step">
+          <div class="ega-step-num">${String(i+1).padStart(2,"0")}</div>
+          <div>
+            <div class="ega-step-title">${esc(s.title)}</div>
+            <div class="ega-step-body">${esc(s.body)}</div>
+          </div>
+        </div>`).join("")}
+    </div>`;
+  if (b.type === "table") {
+    const cols = b.headers.length;
+    const style = `grid-template-columns: repeat(${cols}, minmax(0,1fr));`;
+    return `
+    <div class="ega-table">
+      <div class="ega-table-row ega-table-head" style="${style}">
+        ${b.headers.map(h => `<div>${esc(h)}</div>`).join("")}
+      </div>
+      ${b.rows.map(row => `
+        <div class="ega-table-row" style="${style}">
+          ${row.map(c => `<div>${esc(c)}</div>`).join("")}
+        </div>`).join("")}
+    </div>`;
+  }
+  if (b.type === "prosncons" || b.type === "proscons") return `
+    <div class="ega-prosncons">
+      <div class="ega-pc">
+        <div class="ega-pc-title">Doğru Yaklaşımlar</div>
+        <ul>${b.pros.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+      </div>
+      <div class="ega-pc con">
+        <div class="ega-pc-title">Yaygın Hatalar</div>
+        <ul>${b.cons.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+      </div>
+    </div>`;
+  if (b.type === "vaka") return `
+    <div class="ega-vaka">
+      <div class="ega-vaka-label">Örnek Vaka</div>
+      <div class="ega-vaka-title">${esc(b.title)}</div>
+      <div class="ega-vaka-grid">
+        <div class="ega-vaka-col"><h5>Bağlam</h5><p>${esc(b.baglam)}</p></div>
+        <div class="ega-vaka-col"><h5>Analiz</h5><p>${esc(b.analiz)}</p></div>
+        <div class="ega-vaka-col"><h5>Sonuç</h5><p>${esc(b.sonuc)}</p></div>
+      </div>
+    </div>`;
+  if (b.type === "takeaways") return `
+    <div class="ega-takeaways">
+      <h4><span class="ega-h3-bar"></span>Temel Çıkarımlar</h4>
+      <ol>${b.items.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+    </div>`;
+  return "";
+}
+
+function renderHero(s) {
+  return `
+    <section class="ega-hero">
+      <div class="ega-hero-mark">Ek Gelir Akademi · Premium Edisyon</div>
+      <h1 class="ega-hero-title">Profil Şablonu: <em>10 Dakikada Satışa Hazır Bio</em></h1>
+      <p class="ega-hero-sub">Instagram bio'nuz sadece 150 karakter uzunluğunda, ama profilinizin en pahalı 150 karakteridir. Bu 10 bölümlük eğitim; profil fotoğrafından öne çıkan hikayelere, isim optimizasyonundan CTA formüllerine, ilk 9 kareden A/B testine — 10 dakikada satışa hazır bir profil şablonunun tam kurulum rehberi.</p>
+      <div class="ega-hero-meta">
+        <span><strong>10</strong> Bölüm</span>
+        <span><strong>Premium</strong> Profil Optimizasyon Eğitimi</span>
+        <span><strong>2026</strong> Türkiye Sürümü</span>
+      </div>
+      <div class="ega-hero-rule"></div>
+      <h3 class="ega-h3"><span class="ega-h3-bar"></span>İçindekiler</h3>
+      <div class="ega-toc">
+        ${s.toc.map((t, i) => `
+          <button class="ega-toc-item" data-jump="${i+1}">
+            <span class="ega-toc-num">${String(i+1).padStart(2,"0")}</span>
+            <span class="ega-toc-label">${esc(t)}</span>
+          </button>`).join("")}
+      </div>
+    </section>`;
+}
+
+function renderSection(s, idx) {
+  if (s.hero) return renderHero(s);
+  return `
+    <section class="ega-section">
+      <div class="ega-section-eyebrow">Bölüm ${String(idx).padStart(2,"0")} · Ek Gelir Akademi</div>
+      <h2 class="ega-section-title">${s.title}</h2>
+      ${s.lead ? `<p class="ega-section-lead">${esc(s.lead)}</p>` : ""}
+      ${(s.blocks || []).map(renderBlock).join("")}
+    </section>`;
+}
+
+/* ============ State + Events ============ */
+const state = { activeIndex: 0 };
+const $nav = document.getElementById("nav");
+const $container = document.getElementById("sectionContainer");
+const $scroll = document.getElementById("scroll");
+const $progress = document.getElementById("progressFill");
+const $progressMini = document.getElementById("progressMini");
+const $prev = document.getElementById("prevBtn");
+const $next = document.getElementById("nextBtn");
+const $prevLabel = document.getElementById("prevLabel");
+const $nextLabel = document.getElementById("nextLabel");
+const $count = document.getElementById("pagerCount");
+const $sidebar = document.getElementById("sidebar");
+const $menuToggle = document.getElementById("menuToggle");
+
+SECTIONS.forEach((s, i) => {
+  const btn = document.createElement("button");
+  btn.className = "ega-nav-item";
+  btn.dataset.idx = i;
+  btn.innerHTML = `<span class="num">${String(i+1).padStart(2,"0")}</span><span class="label">${esc(s.shortTitle)}</span>`;
+  btn.addEventListener("click", () => { setActive(i); $sidebar.classList.remove("open"); });
+  $nav.appendChild(btn);
+});
+
+function setActive(i) {
+  if (i < 0 || i >= SECTIONS.length) return;
+  state.activeIndex = i;
+  $container.innerHTML = renderSection(SECTIONS[i], i);
+  $container.querySelectorAll(".ega-toc-item").forEach(el => {
+    el.addEventListener("click", () => setActive(parseInt(el.dataset.jump, 10)));
+  });
+  document.querySelectorAll(".ega-nav-item").forEach((el, idx) => {
+    el.classList.toggle("active", idx === i);
+  });
+  const pct = ((i + 1) / SECTIONS.length) * 100;
+  $progress.style.width = pct + "%";
+  if ($progressMini) $progressMini.style.width = pct + "%";
+  $prev.disabled = (i === 0);
+  $next.disabled = (i === SECTIONS.length - 1);
+  $prevLabel.textContent = i > 0 ? SECTIONS[i - 1].shortTitle : "Başlangıç";
+  $nextLabel.textContent = i < SECTIONS.length - 1 ? SECTIONS[i + 1].shortTitle : "Son bölüm";
+  $count.textContent = `${String(i+1).padStart(2,"0")} / ${String(SECTIONS.length).padStart(2,"0")}`;
+  $scroll.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$prev.addEventListener("click", () => setActive(state.activeIndex - 1));
+$next.addEventListener("click", () => setActive(state.activeIndex + 1));
+if ($menuToggle) $menuToggle.addEventListener("click", () => $sidebar.classList.toggle("open"));
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") setActive(state.activeIndex + 1);
+  if (e.key === "ArrowLeft") setActive(state.activeIndex - 1);
+});
+
+setActive(0);
+</script>
+</body>
+</html>
